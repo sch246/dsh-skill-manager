@@ -33,7 +33,7 @@ type ViewState =
 /** Whether a row matches the local catalog query. */
 function matches(row: SkillRow, normalizedQuery: string): boolean {
   if (normalizedQuery.length === 0) return true
-  return [row.name, row.description]
+  return [row.name, row.description, row.source, row.provider, row.path ?? '']
     .some(value => value.toLocaleLowerCase().includes(normalizedQuery))
 }
 
@@ -110,14 +110,15 @@ export function SkillsSettingsSection({ list, setDisabled, t }: SkillsSettingsSe
             : null}
           {filtered.length > 0 ? (
             <ul className={css.cards}>
-              {filtered.map((row) => {
+              {filtered.map((row, index) => {
                 const busy = pending === row.name
-                const switchName = `${switchId}-${row.name}`
+                const switchName = `${switchId}-${index}`
                 return (
-                  <li className={css.card} key={row.name} data-skill={row.name} data-disabled={row.disabled ? 'true' : undefined}>
+                  <li className={css.card} key={switchName} data-skill={row.name} data-disabled={row.disabled ? 'true' : undefined}>
                     <div className={css.cardBody}>
                       <strong className={css.cardTitle}>{row.name}</strong>
                       <span className={css.cardDescription}>{row.description}</span>
+                      <span className={css.cardDescription}>{row.source} · {row.provider}{row.path === undefined ? '' : ` · ${row.path}`}</span>
                     </div>
                     <span className={css.cardTrailing}>
                       <span className={css.configTag} data-enabled={row.disabled ? 'false' : 'true'}>

@@ -1,402 +1,571 @@
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.i18n.yaml b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.i18n.yaml
+new file mode 100644
+index 0000000000..8996d61a83
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.i18n.yaml
+@@ -0,0 +1,2 @@
++2026-09-14-external-skill-management.md: 2762aa1629309e2825c1753dba878853a381c3da
++2026-09-14-external-skill-management.zh.md: 0cf3a9e703b6ce4775550728eac79cd86daf6f51
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.md b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.md
+new file mode 100644
+index 0000000000..2762aa1629
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.md
+@@ -0,0 +1,27 @@
++# Agent Note: External skill management capabilities
++
++Status: implemented
++
++English | [中文](2026-09-14-external-skill-management.zh.md)
++
++## Problem
++
++An uninstallable skill manager needs to disable invocation consistently across providers and scopes, expose every registered source, and defer a blank session's initial catalog without owning the registry or replacing the Conversation shell.
++
++## Decision
++
++The skill registry applies one external name-keyed invocation table after resolution, including loaded definitions. Provider candidates and cached discovery remain unchanged. Its management read enumerates the existing global and scoped layers through `ScopedLayers.allLayers()`, retaining shadowed candidates; normal agent reads keep their scope precedence.
++
++The model consumer offers the `skills/initial-catalog` waterfall only before initial publication. The external plugin owns settings, its logged catalog preference, and a projection of that preference and turn/step milestones. `Session.append()` accepts an optional `ignorable: true` marker for log-only events so uninstalling their producer does not prevent reading the retained log. Surface-event metadata remains required and unchanged.
++
++Conversation declares and renders the root-scoped `conversation.hero.controls` list beside its existing selectors. Each plugin owns its control, locale, Remote contribution, and disposer.
++
++## Alternatives considered
++
++**Copy provider catalogs into the manager.** A second registry would need to reproduce scoped precedence and provider lifetimes. Enumerating the retained layers gives management access without changing provider ownership.
++
++**Put preference events and a dedicated skill control in Host.** Those declarations would outlive the plugin and make uninstall incomplete. A generic publication event, ignorable log-only events, and an additive Hero list keep product policy external.
++
++## Consequences
++
++The policy writer clears its table when disposed; re-enabling restores the selected provider's original controls. Management rows can share a name, because disabling that name applies across sources. Provider errors retain their existing discovery behavior. Build and private-import evidence cover mechanical integration; settings agreement, both invocation paths, first-turn timing, cold browser loading, and uninstall remain deployment acceptance obligations.
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.zh.md b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.zh.md
+new file mode 100644
+index 0000000000..0cf3a9e703
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-external-skill-management.zh.md
+@@ -0,0 +1,27 @@
++# Agent Note: 外部技能管理能力
++
++Status: implemented
++
++[English](2026-09-14-external-skill-management.md) | 中文
++
++## 问题
++
++可卸载的技能管理器需要跨提供方和作用域一致地禁用调用、展示所有注册来源，并推迟空白会话的初始目录，而不接管注册表或替换 Conversation 外壳。
++
++## 决策
++
++技能注册表在解析后应用一张外部名称调用覆盖表，包括完整定义。提供方候选项和缓存发现结果不变。管理读取通过 `ScopedLayers.allLayers()` 枚举现存全局和作用域层，保留被遮蔽的候选项；普通 agent 读取保持作用域优先级。
++
++模型消费方仅在首次发布之前提供 `skills/initial-catalog` waterfall。外部插件拥有设置、已日志化的目录偏好，以及该偏好和 turn/step 里程碑的投影。`Session.append()` 允许仅日志事件携带可选的 `ignorable: true` 标记，使卸载事件生产者后仍能读取保留的日志。Surface 事件元数据保持必填且语义不变。
++
++Conversation 在既有选择器旁声明并渲染 root 作用域的 `conversation.hero.controls` 列表。各插件拥有自己的控件、语言字典、Remote 贡献和释放操作。
++
++## 考虑过的替代方案
++
++**把提供方目录复制到管理器。** 第二个注册表需要复刻作用域优先级和提供方生命周期。枚举现存层可提供管理访问而不改变提供方所有权。
++
++**把偏好事件和专用技能控件放入 Host。** 这些声明会比插件存在更久，使卸载不完整。通用发布事件、可忽略的仅日志事件和可追加的 Hero 列表让产品策略保留在外部。
++
++## 影响
++
++策略写入方在释放时清空覆盖表；重新启用恢复所选提供方的原始调用策略。管理行可同名，因为禁用名称跨来源生效。提供方错误保留既有发现行为。构建和私有导入证据覆盖机械接线；设置一致性、两条调用路径、首轮时序、浏览器冷加载和卸载仍属于部署验收义务。
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.i18n.yaml b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.i18n.yaml
+new file mode 100644
+index 0000000000..f5c54dfbdf
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.i18n.yaml
+@@ -0,0 +1,6 @@
++# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
++# side as of the last confirmed-consistent state. Both languages carry equal authority;
++# after editing either side, bring the other along and re-record with:
++#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.md
++2026-09-14-typert-external-project-references.md: efcce62e436d9f4b3fd9952ec0be70005fbf70bc
++2026-09-14-typert-external-project-references.zh.md: eb0aca1efe68af4e386bdeedb5fdf5becef51f88
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.md b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.md
+new file mode 100644
+index 0000000000..efcce62e43
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.md
+@@ -0,0 +1,23 @@
++# Agent Note: Explicit external Typert project references
++
++Status: implemented
++
++English | [中文](2026-09-14-typert-external-project-references.zh.md)
++
++## Problem
++
++Build callers can compose packages from separate checkouts without placing their real paths under the aggregate workspace's `packages` directory. Typert needs an explicit way to admit these projects without broadening ordinary workspace discovery.
++
++## Decision
++
++The [workspace analyzer and generator](../../../../packages/typert/generator/README.md) accept `externalProjectReferences`, defaulting to false. Enabling it admits external packages only through direct references from a face aggregate. The registration cache includes this policy, so analyzers sharing a cache cannot reuse inventories across different admission settings. Package and face filters, export checks, and publication validation remain unchanged.
++
++The [compiler-independent model decision](2026-07-27-compiler-independent-typert-model.md) continues to own direct-reference face membership and model semantics.
++
++## Alternatives considered
++
++**Recursively discover referenced projects.** Transitive compiler dependencies do not establish face membership; recursion would change which declarations belong to each independent face.
++
++## Consequences
++
++External build compositions can use the same analyzer and emitter. Callers must list each contributing project directly and opt in; directory scanning and automatic external-package discovery remain absent. Validation is limited to a generator-targeted TypeScript build and a temporary external-reference probe; the repository test suites and full build are not run.
+diff --git a/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.zh.md b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.zh.md
+new file mode 100644
+index 0000000000..eb0aca1efe
+--- /dev/null
++++ b/.agents/notes/implemented/architecture/2026-09-14-typert-external-project-references.zh.md
+@@ -0,0 +1,23 @@
++# Agent Note: 显式外部 Typert 项目引用
++
++Status: implemented
++
++[English](2026-09-14-typert-external-project-references.md) | 中文
++
++## 问题
++
++构建调用方可以组合不同 checkout 中的包，而不把它们的真实路径放入聚合工作区的 `packages` 目录。Typert 需要一种显式纳入这些项目的方式，同时不扩大普通工作区的发现范围。
++
++## 决策
++
++[工作区分析器与生成器](../../../../packages/typert/generator/README.zh.md) 接受 `externalProjectReferences`，默认值为 false。启用后，外部包只能通过 face 聚合配置的直接引用纳入。注册缓存包含这项策略，因此共享缓存的分析器不会在不同纳入设置之间复用项目清单。包与 face 过滤、导出检查及发布校验保持不变。
++
++[与编译器无关的模型决策](2026-07-27-compiler-independent-typert-model.zh.md) 继续定义直接引用的 face 归属与模型语义。
++
++## 考虑过的替代方案
++
++**递归发现引用的项目。** 传递编译依赖不确定 face 归属；递归会改变各独立 face 所包含的声明。
++
++## 后果
++
++外部构建组合可以使用同一套分析器与生成器。调用方必须直接列出每个贡献项目并显式启用；仍不提供目录扫描或外部包自动发现。验证仅限生成器定向 TypeScript 构建与临时外部引用探针；未运行仓库测试套件或完整构建。
 diff --git a/packages/client/ui-conversation/src/client/apply.ts b/packages/client/ui-conversation/src/client/apply.ts
-index b154e73f4abc7034d93cac9b4634c65483731a08..364abd85db0a89265953e7b34d4807e94ef47dc8 100644
+index 95e6c5f3bc..68190a6364 100644
 --- a/packages/client/ui-conversation/src/client/apply.ts
 +++ b/packages/client/ui-conversation/src/client/apply.ts
-@@ -185,6 +185,9 @@ export function apply(ctx: Context): void {
+@@ -251,6 +251,7 @@ export function apply(ctx: Context, config: Config = Config({})): void {
        'conversation.hero.brand.mark': { kind: 'single', scope: 'root' },
        'conversation.hero.workspace': { kind: 'single', scope: 'root' },
        'conversation.hero.agentPreset': { kind: 'single', scope: 'root' },
-+      // @meta-intent:begin dsh-skill-manager (purpose: create the lifecycle-owned catalog-start slot)
-+      'conversation.hero.skillCatalogStart': { kind: 'single', scope: 'root' },
-+      // @meta-intent:end dsh-skill-manager
++      'conversation.hero.controls': { kind: 'list', scope: 'root' },
      },
      inject: (sessionId: SessionId | undefined): ConversationInjected => ({
        hooks: {
 diff --git a/packages/client/ui-conversation/src/client/contract/slots.ts b/packages/client/ui-conversation/src/client/contract/slots.ts
-index 377a75ee0019ac0b791bf659ac390df1bd46d81a..7c67e5dd201096e59873bff22ef65c425aeb4a9a 100644
+index 795090f465..27c4f7dd91 100644
 --- a/packages/client/ui-conversation/src/client/contract/slots.ts
 +++ b/packages/client/ui-conversation/src/client/contract/slots.ts
-@@ -123,6 +123,14 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
+@@ -162,6 +162,8 @@ declare module '@deepseek-ai/dsh-client-ui-slots' {
      'conversation.hero.brand.mark': { kind: 'single'; scope: 'root'; owner: HeroBrandMarkOwnerProps }
      /** Agent-preset control staged for a New Session. */
      'conversation.hero.agentPreset': { kind: 'single'; scope: 'root'; owner: HeroAgentPresetOwnerProps }
-+    // @meta-intent:begin dsh-skill-manager (purpose: declare the external catalog-start control seat)
-+    /**
-+     * The first-step skill-catalog choice beside the agent-preset chip on the
-+     * new-session screen. Root scope: the choice addresses the current blank
-+     * session through its id and hides once a turn has run.
-+     */
-+    'conversation.hero.skillCatalogStart': { kind: 'single'; scope: 'root'; owner: HeroSkillCatalogStartOwnerProps }
-+    // @meta-intent:end dsh-skill-manager
++    /** Additive controls beside the blank-session workspace and preset selectors. */
++    'conversation.hero.controls': { kind: 'list'; scope: 'root' }
      /** Full-width entries above the composer card. */
      'conversation.input.dock': { kind: 'list'; scope: 'session'; owner: InputZone }
      /** Floating entries rendered inside the resident composer card. */
-@@ -177,6 +185,14 @@ export interface HeroAgentPresetOwnerProps {
-   children?: never
- }
- 
-+// @meta-intent:begin dsh-skill-manager (purpose: type the external catalog-start control seat)
-+/** Owner share of the hero skill-catalog choice: the shell supplies nothing. */
-+export interface HeroSkillCatalogStartOwnerProps {
-+  /** Marker field: the seat owns its own read and write paths. */
-+  children?: never
-+}
-+// @meta-intent:end dsh-skill-manager
-+
- /** Header actions derive their state from standard Session props. */
- export interface ConversationHeaderActionOwnerProps {
-   /** Marker field: entries receive no owner-specific values. */
-@@ -327,6 +343,9 @@ export type ConversationSlotProps =
+@@ -373,6 +375,7 @@ export type ConversationSlotProps =
      | 'conversation.hero.brand.mark'
      | 'conversation.hero.workspace'
      | 'conversation.hero.agentPreset'
-+    // @meta-intent:begin dsh-skill-manager (purpose: authorize ConversationRoot to render the external seat)
-+    | 'conversation.hero.skillCatalogStart'
-+    // @meta-intent:end dsh-skill-manager
++    | 'conversation.hero.controls'
    >
    & InjectFace<ConversationInjected>
    & PropsLocale<'conversation'>
 diff --git a/packages/client/ui-conversation/src/client/skeleton/ConversationRoot.tsx b/packages/client/ui-conversation/src/client/skeleton/ConversationRoot.tsx
-index 7b81d4db924cdd13e875d477d6f04ff7747115c2..5e73a3a4745f1f6fc864a80ef7171ba83ac90481 100644
+index dfb515bde6..c1f100ddc1 100644
 --- a/packages/client/ui-conversation/src/client/skeleton/ConversationRoot.tsx
 +++ b/packages/client/ui-conversation/src/client/skeleton/ConversationRoot.tsx
-@@ -313,6 +313,9 @@ export function ConversationRoot({
+@@ -313,6 +313,7 @@ export function ConversationRoot({
          onClose: () => { setPickerOpen(false) },
        })}
        {renderSlot('conversation.hero.agentPreset', {})}
-+      {/* @meta-intent:begin dsh-skill-manager (purpose: place the external catalog-start control beside the preset chip) */}
-+      {renderSlot('conversation.hero.skillCatalogStart', {})}
-+      {/* @meta-intent:end dsh-skill-manager */}
++      {renderSlot('conversation.hero.controls', {})}
      </div>
    )
- 
+
 diff --git a/packages/core/scope/src/store.ts b/packages/core/scope/src/store.ts
-index 3b40693c8282782cbd847a4556aef9affe64a6ae..a45bc07f810b78dd5c9a652d74ed37b7789b2b5b 100644
+index 3b40693c82..f0c1d5f9bd 100644
 --- a/packages/core/scope/src/store.ts
 +++ b/packages/core/scope/src/store.ts
-@@ -198,6 +198,19 @@ export class ScopedLayers<L extends ScopeLayer> {
-     return layers
+@@ -182,6 +182,14 @@ export class ScopedLayers<L extends ScopeLayer> {
+     return this.scoped.get(scope)
    }
- 
-+  // @meta-intent:begin dsh-skill-manager (purpose: expose scoped overlays to invocation-neutral management views)
+
 +  /**
-+   * Every existing exact-scope overlay, in creation order. Management
-+   * surfaces use this to enumerate all contributions without a viewing
-+   * scope; ordinary reads use {@link chainLayers} so the nearest layer wins.
-+   * @returns an iterator over the scoped layers only (the global layer is
-+   *   exposed through its own property).
++   * Enumerate current global and scoped contributions without selecting a viewing scope.
++   * @returns a snapshot of the retained layers, global first.
 +   */
-+  overlays(): IterableIterator<L> {
-+    return this.scoped.values()
++  allLayers(): readonly L[] {
++    return [this.global, ...this.scoped.values()]
 +  }
-+  // @meta-intent:end dsh-skill-manager
 +
    /**
-    * Materialize global named entries followed by scope-chain shadows,
-    * farthest ancestor first, so the nearest scope's entry wins a name.
+    * Existing overlays along the scope's parent chain ({@link scopeChainOf}),
+    * farthest ancestor first and the exact scope last, so a caller layering
+diff --git a/packages/core/session/src/index.ts b/packages/core/session/src/index.ts
+index 12e9ed1918..5c59176918 100644
+--- a/packages/core/session/src/index.ts
++++ b/packages/core/session/src/index.ts
+@@ -687,7 +687,9 @@ export class Session {
+    *   declare how it joins the surface, the sole source of derived model
+    *   history) and
+    *   rejected by the compiler for non-surface types like `turn/start` or
+-   *   `assistant/attempt`. Assistant messages embed their exact provider
++   *   `assistant/attempt`. Non-surface events may instead pass `ignorable: true`
++   *   when readers without their producer can safely retain them uninterpreted.
++   *   Assistant messages embed their exact provider
+    *   stream and cannot cite top-level source events.
+    * @returns the logged event — its assigned `seq`/`time` plus the SNAPSHOT of
+    *   `data` that entered the log, so reading `event.data` back sees the logged
+@@ -710,9 +712,10 @@ export class Session {
+   append<T extends SessionEventType>(
+     type: T,
+     data: SessionEventMap[T],
+-    ...opts: T extends SurfaceEventType ? [opts: SurfaceIntent<T>] : []
++    ...opts: T extends SurfaceEventType ? [opts: SurfaceIntent<T>] : [opts?: { ignorable?: true }]
+   ): SessionEvent<T> {
+-    const surfaceOpts: SurfaceIntent | undefined = opts[0]
++    const surfaceOpts = opts[0] as SurfaceIntent | undefined
++    const ignorable = opts[0] !== undefined && 'ignorable' in opts[0] && opts[0].ignorable === true
+     const surfaceMetadata = {
+       ...surfaceOpts?.sourceEventSeqs === undefined ? {} : { sourceEventSeqs: surfaceOpts.sourceEventSeqs },
+       ...surfaceOpts?.surfaceOp === undefined ? {} : { surfaceOp: surfaceOpts.surfaceOp },
+@@ -734,6 +737,7 @@ export class Session {
+       seq: SessionSeq(this.log.length),
+       time: Date.now(),
+       data: dataSnapshot,
++      ...(ignorable ? { ignorable: true } : {}),
+       ...(surfaceMetadataSnapshot as { surfaceOp?: unknown; sourceEventSeqs?: unknown }),
+     } as unknown as SessionEvent<T>)
+     validateSessionEventData(event, `session event "${type}" at seq ${event.seq}`)
+diff --git a/packages/skill/skill/README.i18n.yaml b/packages/skill/skill/README.i18n.yaml
+index baeb1f8733..f55a27969e 100644
+--- a/packages/skill/skill/README.i18n.yaml
++++ b/packages/skill/skill/README.i18n.yaml
+@@ -2,5 +2,5 @@
+ # side as of the last confirmed-consistent state. Both languages carry equal authority;
+ # after editing either side, bring the other along and re-record with:
+ #   pnpm run verify-translation-pairing --write packages/skill/skill/README.md
+-README.md: 00857c826d5f4a1893766d0305d475866250144e
+-README.zh.md: b2f150cda8c8eba94c5149a12c224582e24bc4e9
++README.md: 063d5d6c34d7f877a515ea458e095f31e72f6ac9
++README.zh.md: 5f4e21059370fc4d491c3eaaace0acbf1fc8c95b
+diff --git a/packages/skill/skill/README.md b/packages/skill/skill/README.md
+index 00857c826d..063d5d6c34 100644
+--- a/packages/skill/skill/README.md
++++ b/packages/skill/skill/README.md
+@@ -54,6 +54,8 @@ The generated [configuration catalog](../../../docs/config-catalog.md#deepseek-a
+
+ An invocation policy on every skill decides which surfaces may advertise and load it: `modelInvocable` for model-facing tools and catalogs, `userInvocable` for human-facing commands. The registry keeps all four combinations, so one discovery result can serve both surfaces without conflating their catalogs.
+
++An external policy owner may replace the host-wide name-keyed table through `setInvocationOverrides()`. Overrides apply to summaries and loaded definitions after provider and scope resolution; clearing the table restores provider policy. The owner clears its table on disposal. `listAll()` serves management views with every registered candidate across global and scoped layers, retaining same-name source rows and disabled entries without changing agent lookup precedence.
++
+ | Policy | Model | User |
+ |---|---|---|
+ | `{ modelInvocable: true, userInvocable: true }` | included | included |
+@@ -138,7 +140,7 @@ These limits define when the registry is a poor fit or needs special operational
+ - **Invalidation is provider-driven** — the registry has no TTL and cannot infer that an arbitrary remote source changed; each mutable provider must retain and call its registration-scoped `invalidate()` capability from its own observation mechanism.
+ - **Providers are queried sequentially** — one slow provider delays every provider registered after it; cancellation stops the caller's wait but cannot terminate work an uncooperative provider keeps running.
+ - **Incomplete observations are not retained** — rejected providers are omitted and explicitly supplied candidates remain available only to the current lookup; the registry owns neither a last-good catalog nor per-provider diagnostics.
+-- **Duplicate resolution is first-wins** — later lower-priority candidates within a layer are logged and hidden, and a nearer layer shadows a farther one silently; there is no API to inspect all shadowed definitions.
++- **Duplicate resolution is first-wins** — later lower-priority candidates within a layer are logged and hidden from agent views, and a nearer layer shadows a farther one silently; `listAll()` exposes their summaries, but `get()` still loads only the agent-view winner.
+
+ <a id="dev-note"></a>
+ ### Dev Note
+diff --git a/packages/skill/skill/README.zh.md b/packages/skill/skill/README.zh.md
+index b2f150cda8..5f4e210593 100644
+--- a/packages/skill/skill/README.zh.md
++++ b/packages/skill/skill/README.zh.md
+@@ -54,6 +54,8 @@ kind: "package-reference"
+
+ 每个 skill 上的调用策略决定哪些接口可以展示并加载它：`modelInvocable` 用于面向模型的工具与目录，`userInvocable` 用于面向用户的命令。注册表保留全部四种组合，因此一次发现结果可以同时服务两个接口，而不会混淆各自的目录。
+
++外部策略所有者可通过 `setInvocationOverrides()` 替换以名称为键的宿主级覆盖表。覆盖在提供方和作用域裁决后应用到摘要与完整定义；清空表即可恢复提供方策略，所有者须在释放时清空其表。`listAll()` 为管理界面列出全局和作用域层中的全部注册候选项，保留同名来源行和禁用项，不改变 agent 查找优先级。
++
+ | 策略 | 模型 | 用户 |
+ |---|---|---|
+ | `{ modelInvocable: true, userInvocable: true }` | 包含 | 包含 |
+@@ -138,7 +140,7 @@ Skill 摘要保留胜出提供方可选的指令文件 `path`，供提供文件
+ - **失效由提供方驱动**——注册表没有 TTL，无法推断任意远程来源是否已发生变化；每个可变提供方都必须保留其注册作用域内的 `invalidate()` 能力，并由自身的观测机制调用它。
+ - **提供方依次查询**——一个缓慢的提供方会延迟其后注册的所有提供方；取消会停止调用方的等待，但无法终止不响应取消的提供方持续运行的工作。
+ - **不保留不完整观测**——被拒绝的提供方会被省略，显式提供的候选项也仅在当前查找中可用；注册表既不负责最后一份可用目录，也不负责逐提供方诊断。
+-- **重名项的裁决采用先到先得**——系统会记录并隐藏层内较晚出现的低优先级候选项，较近的层会静默遮蔽较远的层；没有 API 可检查全部被遮蔽的定义。
++- **重名项的裁决采用先到先得**——系统会记录并从 agent 视图隐藏层内较晚出现的低优先级候选项，较近的层会静默遮蔽较远的层；`listAll()` 暴露其摘要，但 `get()` 仍只加载 agent 视图中的胜出项。
+
+ <a id="dev-note"></a>
+ ### 开发备注
 diff --git a/packages/skill/skill/src/index.ts b/packages/skill/skill/src/index.ts
-index fd227f5665f652bbc2f2403412821821a253549a..817246811430341650e144cc933994f3f1809c78 100644
+index 9c6bbf0ccf..c7e863651c 100644
 --- a/packages/skill/skill/src/index.ts
 +++ b/packages/skill/skill/src/index.ts
-@@ -365,6 +365,10 @@ export class SkillRegistry extends Service {
-     () => { this.invalidateCache() },
-   )
-   private readonly collectCache = new Map<string, Map<string, IndexedCandidate>>()
-+  // @meta-intent:begin dsh-skill-manager (purpose: hold external policy overrides without rewriting skill providers)
-+  /** Frozen runtime invocation-policy overrides keyed by skill name. */
-+  private readonly invocationOverrides = new Map<string, Readonly<SkillInvocationPolicy>>()
-+  // @meta-intent:end dsh-skill-manager
-   private revision = 0
-   private nextProviderOrder = 0
+@@ -369,6 +369,7 @@ export class SkillRegistry extends Service {
    /** Stable identities for cache keys; scope keys are opaque identity-compared objects. */
-@@ -460,6 +464,41 @@ export class SkillRegistry extends Service {
-     )
+   private readonly scopeIds = new WeakMap<ScopeKey, number>()
+   private nextScopeId = 1
++  private invocationOverrides: Readonly<Record<string, SkillInvocationPolicy>> = {}
+
+   constructor(ctx: Context, config: Config = {}) {
+     super(ctx, 'skills')
+@@ -471,6 +472,40 @@ export class SkillRegistry extends Service {
+     return (await this.snapshot(options)).skills
    }
- 
-+  // @meta-intent:begin dsh-skill-manager (purpose: expose one runtime policy write seam to the external skill manager)
+
 +  /**
-+   * Replace the registry's runtime invocation-policy override table.
-+   *
-+   * Overrides apply after layer merging, so one entry decides the winning
-+   * skill's invocation regardless of which provider produced it. Every read
-+   * that returns a summary or definition (`list`, `snapshot`, `get`) reflects
-+   * the current table; providers are never asked to change their own
-+   * candidates. Setting the same effective table is a no-op; any change
-+   * invalidates catalog caches and emits `skills/change`.
-+   * @param overrides - complete next table: kebab-case skill name to a
-+   *   complete policy. A name absent from this record keeps its provider
-+   *   policy. Invalid names or incomplete policies throw before anything
-+   *   mutates.
++   * Replace host-wide invocation policies after provider and scope resolution.
++   * Omitted names retain provider policy; clearing the table restores every provider.
++   * The settings owner must clear its table when disposed.
++   * @param overrides - borrowed readonly policies keyed by skill name.
 +   */
 +  setInvocationOverrides(overrides: Readonly<Record<string, SkillInvocationPolicy>>): void {
-+    const next = new Map<string, Readonly<SkillInvocationPolicy>>()
-+    for (const [name, policy] of Object.entries(overrides)) {
-+      if (!SKILL_NAME.test(name)) throw new Error(`skill override has invalid name "${name}"`)
-+      validateInvocation(policy, `skill override "${name}"`)
-+      next.set(name, Object.freeze({ modelInvocable: policy.modelInvocable, userInvocable: policy.userInvocable }))
-+    }
-+    if (sameInvocationOverrides(this.invocationOverrides, next)) return
-+    this.invocationOverrides.clear()
-+    for (const [name, policy] of next) this.invocationOverrides.set(name, policy)
-+    this.invalidateCache()
++    this.invocationOverrides = overrides
++    this.notifyChange()
 +  }
 +
-+  /** Resolve one winning summary or definition through the override table. */
-+  private applyInvocationOverride<T extends SkillSummary>(summary: T, name: string): T {
-+    const override = this.invocationOverrides.get(name)
-+    return override === undefined ? summary : { ...summary, invocation: override }
++  /**
++   * List all registered source candidates across global and scoped layers for management.
++   * Same-name candidates remain separate; this does not alter agent-view precedence.
++   * @param options - workspace and cancellation context for provider discovery.
++   * @returns summaries sorted by name, including shadowed and disabled candidates.
++   */
++  async listAll(options: SkillLookupOptions = {}): Promise<SkillSummary[]> {
++    const skills: SkillSummary[] = []
++    for (const layer of this.layers.allLayers()) {
++      const collected = await this.listLayerCandidates(layer, options)
++      skills.push(...collected.entries.map(entry => this.applyInvocationOverride(toSummary(entry.candidate))))
++    }
++    throwIfAborted(options.signal)
++    return skills.sort(compareSkillSummary)
 +  }
-+  // @meta-intent:end dsh-skill-manager
++
++  private applyInvocationOverride<T extends SkillSummary>(skill: T): T {
++    const invocation = Object.hasOwn(this.invocationOverrides, skill.name)
++      ? this.invocationOverrides[skill.name]
++      : undefined
++    return invocation === undefined ? skill : { ...skill, invocation }
++  }
 +
    /**
-    * List invocation-neutral skill summaries for a workspace. Consumers apply
-    * model or user invocation policy at their operational boundary. Lookup
-@@ -483,12 +522,40 @@ export class SkillRegistry extends Service {
+    * Observe the current invocation-neutral catalog and whether discovery completed within a stable revision.
+    * Incomplete observations are never cached, allowing consumers to retain last-good state and
+@@ -482,7 +517,7 @@ export class SkillRegistry extends Service {
      const collected = await this.collect(options)
      return {
        skills: [...collected.entries.values()]
 -        .map(entry => toSummary(entry.candidate))
-+        // @meta-intent:begin dsh-skill-manager (purpose: apply external invocation policy to catalog reads)
-+        .map(entry => this.applyInvocationOverride(toSummary(entry.candidate), entry.candidate.name))
-+        // @meta-intent:end dsh-skill-manager
++        .map(entry => this.applyInvocationOverride(toSummary(entry.candidate)))
          .sort(compareSkillSummary),
        complete: collected.cacheable,
      }
-   }
- 
-+  // @meta-intent:begin dsh-skill-manager (purpose: enumerate all scoped skill contributions for the management surface)
-+  /**
-+   * List the invocation-neutral catalog across every registered layer,
-+   * global first and scoped overlays in creation order, first layer winning
-+   * a name. This is the management view: without a viewing scope, an
-+   * invocation-neutral surface needs every contribution once. Unlike
-+   * {@link list}, the enumeration is never cached — management reads are
-+   * rare and must not pin scoped layers.
-+   * @param options - lookup options; `cwd` selects workspace-sensitive skills and `signal` cancels discovery.
-+   * @returns name-sorted winning summaries across all layers, overrides applied.
-+   */
-+  async listAll(options: SkillLookupOptions = {}): Promise<SkillSummary[]> {
-+    throwIfAborted(options.signal)
-+    const merged = new Map<string, IndexedCandidate>()
-+    for (const layer of [this.layers.global, ...this.layers.overlays()]) {
-+      const collected = await this.collectLayer(layer, options)
-+      for (const entry of collected.entries) {
-+        if (!merged.has(entry.candidate.name)) merged.set(entry.candidate.name, entry)
-+      }
-+    }
-+    return [...merged.values()]
-+      .map(entry => this.applyInvocationOverride(toSummary(entry.candidate), entry.candidate.name))
-+      .sort(compareSkillSummary)
-+  }
-+  // @meta-intent:end dsh-skill-manager
-+
-   /**
-    * Load and validate the winning candidate, passing its opaque discovery locator back to the
-    * provider. Cancellation is rechecked after selection, including cache hits, and raced against
-@@ -514,7 +581,10 @@ export class SkillRegistry extends Service {
+@@ -513,7 +548,7 @@ export class SkillRegistry extends Service {
        this.invalidateEntry(match)
        return undefined
      }
 -    return definition
-+    // @meta-intent:begin dsh-skill-manager (purpose: apply external invocation policy to loaded definitions)
-+    const resolved = this.applyInvocationOverride(definition, definition.name)
-+    // @meta-intent:end dsh-skill-manager
-+    return resolved
++    return this.applyInvocationOverride(definition)
    }
- 
+
    private async collect(options: SkillViewOptions): Promise<CollectResult> {
-@@ -794,6 +864,25 @@ function validateInvocation(invocation: unknown, subject: string): void {
-   }
- }
- 
-+// @meta-intent:begin dsh-skill-manager (purpose: avoid invalidating catalogs when external policy is unchanged)
-+/** Whether two override tables resolve every name to the same policy. */
-+function sameInvocationOverrides(
-+  current: ReadonlyMap<string, Readonly<SkillInvocationPolicy>>,
-+  next: ReadonlyMap<string, Readonly<SkillInvocationPolicy>>,
-+): boolean {
-+  if (current.size !== next.size) return false
-+  for (const [name, policy] of next) {
-+    const existing = current.get(name)
-+    if (existing === undefined
-+      || existing.modelInvocable !== policy.modelInvocable
-+      || existing.userInvocable !== policy.userInvocable) {
-+      return false
-+    }
-+  }
-+  return true
-+}
-+// @meta-intent:end dsh-skill-manager
+diff --git a/packages/skill/tool-skill/README.i18n.yaml b/packages/skill/tool-skill/README.i18n.yaml
+index a97524bc74..c8eea3722a 100644
+--- a/packages/skill/tool-skill/README.i18n.yaml
++++ b/packages/skill/tool-skill/README.i18n.yaml
+@@ -2,5 +2,5 @@
+ # side as of the last confirmed-consistent state. Both languages carry equal authority;
+ # after editing either side, bring the other along and re-record with:
+ #   pnpm run verify-translation-pairing --write packages/skill/tool-skill/README.md
+-README.md: eeee637c25bc38138deaf907e6bf73202f408b96
+-README.zh.md: f2c1adf49a838e84fd488f0cb803d3aa30f8b8ca
++README.md: 6ef6f13979410a12eef41341993b7c1590339084
++README.zh.md: 760099ab21461476037adca85238b2d5ce8f1171
+diff --git a/packages/skill/tool-skill/README.md b/packages/skill/tool-skill/README.md
+index eeee637c25..6ef6f13979 100644
+--- a/packages/skill/tool-skill/README.md
++++ b/packages/skill/tool-skill/README.md
+@@ -81,6 +81,8 @@ The package is built on two ideas. First, the catalog is a durable projection, d
+
+ ### Catalog lifecycle
+
++The `skills/initial-catalog` waterfall decides whether an unpublished catalog may enter the current step; its default permits publication. A policy listener delegates with `next()` and may defer that initial publication. Replacement catalogs bypass this decision. Session-specific policies keep their choice in their own durable event and projection; this package owns neither settings nor a preference event.
 +
- function compareSkillSummary(left: SkillSummary, right: SkillSummary): number {
-   return compareCodePoints(left.name, right.name)
- }
+ At each eligible `agent/pre-step`, the plugin snapshots the calling session's skill catalog, applies exact `skill` tool visibility, filters to model-invocable skills, and compares a digest of the entries against the newest visible `skill-catalog` message in the session log. When the digest changed, it hands the `enter` decision a durable user-role message containing the complete replacement catalog; an empty replacement explicitly retires earlier names. An incomplete provider snapshot emits nothing and preserves the last-good view for the next pre-step. The visibility check compares against the exact tool definition this plugin registered, so a scoped same-name shadow removes both the schema and its guidance; the plugin works mounted globally or inside one agent's composition.
+
+ ### Invocation boundary
+diff --git a/packages/skill/tool-skill/README.zh.md b/packages/skill/tool-skill/README.zh.md
+index f2c1adf49a..760099ab21 100644
+--- a/packages/skill/tool-skill/README.zh.md
++++ b/packages/skill/tool-skill/README.zh.md
+@@ -81,6 +81,8 @@ agent 可以在会话期间发现并加载 skill。在首次请求前，如果
+
+ ### 目录生命周期
+
++`skills/initial-catalog` waterfall 决定尚未发布的目录能否进入当前步骤，默认允许发布。策略监听器通过 `next()` 委托，并可推迟首次发布；替换目录不受此决策影响。会话策略把选择保存在自己的持久事件和投影中，本包不拥有设置或偏好事件。
++
+ 在每次符合条件的 `agent/pre-step`，插件都会快照调用会话的 skill 目录，应用 `skill` 工具的精确可见性，过滤出模型可调用的 skill，并把条目 digest 与会话日志中最新可见的 `skill-catalog` 消息做比较。digest 变化时，它把包含完整替换目录的持久用户角色消息交给 `enter` 决策；空替换会显式停用较早的名称。提供方快照不完整时不发送任何内容，并为下一次 pre-step 保留最后一份可用视图。可见性检查针对本插件所注册的精确工具定义，因此作用域内同名的遮蔽项会同时移除 schema 及其指引；该插件既可全局挂载，也可挂在单个 agent 的组合内。
+
+ ### 调用边界
 diff --git a/packages/skill/tool-skill/src/index.ts b/packages/skill/tool-skill/src/index.ts
-index 222e8a0acec14cd91b0bad344416875a5976b356..5141c9b85d3e83e22985e8b823ee99ab36501e25 100644
+index 0099332fa2..a69f2e2fbb 100644
 --- a/packages/skill/tool-skill/src/index.ts
 +++ b/packages/skill/tool-skill/src/index.ts
-@@ -10,7 +10,9 @@ import z from '@deepseek-ai/schemastery'
- import type { Agent, PreStepDecision } from '@deepseek-ai/dsh-agent'
- import { defineTool } from '@deepseek-ai/dsh-tools'
- import { createUserMessage } from '@deepseek-ai/dsh-llm'
--import type { UserMessage } from '@deepseek-ai/dsh-session'
-+// @meta-intent:begin dsh-skill-manager (purpose: type the external plugin's durable catalog-start event)
-+import type { SessionEvent, UserMessage } from '@deepseek-ai/dsh-session'
-+// @meta-intent:end dsh-skill-manager
- import {
-   escapeText,
-   isModelInvocable,
-@@ -21,6 +23,15 @@ import {
-   type SkillSummary,
- } from '@deepseek-ai/dsh-skill'
- 
-+// @meta-intent:begin dsh-skill-manager (purpose: define the logged choice consumed by the first-step catalog gate)
-+declare module '@deepseek-ai/dsh-session/types' {
-+  interface SessionEventMap {
-+    /** Newest choice wins; absent means publish the catalog on the first model step. */
-+    'skill/catalog-at-start': { enabled: boolean }
-+  }
-+}
-+// @meta-intent:end dsh-skill-manager
-+
+@@ -24,6 +24,19 @@ import {
  export const name = 'tool-skill'
  export const inject = ['agents', 'tools', 'skills']
- 
-@@ -233,6 +244,17 @@ export function apply(ctx: Context, config: Config = {}): void {
-         ? decision
-         : { ...decision, messages: decision.messages.filter(message => message.id !== existing.message.id) }
-     }
-+    // @meta-intent:begin dsh-skill-manager (purpose: let a blank session delay its initial skill catalog)
-+    // The per-session choice to delay the catalog: while no model work exists
-+    // and the newest `skill/catalog-at-start` choice is off, the first step
-+    // publishes nothing. A later step re-enters with `published` still false
-+    // and publishes the initial catalog then.
-+    if (!history.published && !startedModelWork(agent) && !catalogStartEnabled(agent.session.events)) {
+
++declare module '@deepseek-ai/cordis' {
++  interface Events {
++    /**
++     * Decide whether an unpublished skill catalog may enter this step.
++     * @mode waterfall
++     * @param agent - agent receiving the catalog.
++     * @param next - delegate to the next policy; the default permits publication.
++     * @returns whether this step may publish its initial catalog.
++     */
++    'skills/initial-catalog'(agent: Agent, next: () => Promise<boolean>): Promise<boolean>
++  }
++}
++
+ const DEFAULT_CATALOG_DESCRIPTION_MAX_LENGTH = 500
+ /**
+  * Durable provider and item records for one published session skill catalog. The catalog is a
+@@ -228,6 +241,12 @@ export function apply(ctx: Context, config: Config = {}): void {
+     const digest = digestCatalogEntries(entries)
+     const history = catalogHistory(agent)
+     const existing = catalogMessage(decision.messages)
++    if (!history.published && !await ctx.waterfall('skills/initial-catalog', agent, async () => true)) {
 +      return existing === undefined
 +        ? decision
 +        : { ...decision, messages: decision.messages.filter(message => message.id !== existing.message.id) }
 +    }
-+    // @meta-intent:end dsh-skill-manager
-     if (existing !== undefined && digestCatalogEntries(existing.entries) === digest) return decision
-     if (!history.published && skills.length === 0) {
++    signal.throwIfAborted()
+     if (history.visibleDigest === digest) {
        return existing === undefined
-@@ -376,6 +398,22 @@ function catalogHistory(agent: Agent): { visibleDigest?: string; published: bool
-   return { published }
- }
- 
-+// @meta-intent:begin dsh-skill-manager (purpose: resolve the newest catalog-start choice without adding plugin state)
-+/** Whether the session has produced any model work beyond its first request. */
-+function startedModelWork(agent: Agent): boolean {
-+  return agent.session.events.some(event => event.type === 'assistant/message')
-+}
+         ? decision
+diff --git a/packages/typert/generator/README.i18n.yaml b/packages/typert/generator/README.i18n.yaml
+index 372868ea92..ad3903cbe0 100644
+--- a/packages/typert/generator/README.i18n.yaml
++++ b/packages/typert/generator/README.i18n.yaml
+@@ -2,5 +2,5 @@
+ # side as of the last confirmed-consistent state. Both languages carry equal authority;
+ # after editing either side, bring the other along and re-record with:
+ #   pnpm run verify-translation-pairing --write packages/typert/generator/README.md
+-README.md: 7177e6a34520ab07645727edb15c5a726b9a2a4c
+-README.zh.md: c1add1907c7c14ee7dd440dfaceee0ece0aa036e
++README.md: 9187f15315b826c7c95caefa8a04486501d488a8
++README.zh.md: 51df1c9151f1fcc1e351b8025f63a9badadb22e0
+diff --git a/packages/typert/generator/README.md b/packages/typert/generator/README.md
+index 7177e6a345..9187f15315 100644
+--- a/packages/typert/generator/README.md
++++ b/packages/typert/generator/README.md
+@@ -47,6 +47,8 @@ After the build, `lib/typert.host.js` and `lib/typert.host.d.ts` exist and the [
+
+ Static consumers call `WorkspaceAnalyzer` directly against the workspace's `tsconfig.host.json` and `tsconfig.client.json` aggregates, select a face and package subset, and read the resulting `FaceModel` and type graph without emitting or loading runtime artifacts. `analyzeInBatches()` processes a large package selection through bounded compiler programs with the same model shape, and `discoverPackages()` finds contributing packages without building a type-checker program.
+
++Both `WorkspaceAnalyzer` and `WorkspaceTypertGenerator` accept `externalProjectReferences: true` to include packages outside `<root>/packages` that a face aggregate directly references. The default is false. The option does not discover unreferenced packages or follow transitive project references; face selection, public-export checks, and publication validation still apply.
 +
-+/** The per-session first-step catalog choice, newest event winning; absent means inject. */
-+function catalogStartEnabled(events: readonly SessionEvent[]): boolean {
-+  for (let index = events.length - 1; index >= 0; index -= 1) {
-+    const event = events[index]
-+    if (event?.type === 'skill/catalog-at-start') return event.data.enabled
-+  }
-+  return true
-+}
-+// @meta-intent:end dsh-skill-manager
+ ### Running generation inside a tsdown build
+
+ The package's `./tsdown` subpath provides `typertPlugin()` for the root tsdown config: it lowers standard decorators in TypeScript dependencies before bundling and emits the model-driven face artifacts at the package output root. In `package` mode it emits only the bundled package; in `workspace` mode it emits every explicit contributor once.
+diff --git a/packages/typert/generator/README.zh.md b/packages/typert/generator/README.zh.md
+index c1add1907c..51df1c9151 100644
+--- a/packages/typert/generator/README.zh.md
++++ b/packages/typert/generator/README.zh.md
+@@ -47,6 +47,8 @@ files:
+
+ 静态消费方直接针对工作区的 `tsconfig.host.json` 与 `tsconfig.client.json` 聚合配置调用 `WorkspaceAnalyzer`，选择 face 与包子集，并在不生成或加载运行时产物的前提下读取生成的 `FaceModel` 与类型图。`analyzeInBatches()` 通过有界的编译器程序处理大批量包选择，模型形态保持一致；`discoverPackages()` 无需构建类型检查程序即可找出参与贡献的包。
+
++`WorkspaceAnalyzer` 与 `WorkspaceTypertGenerator` 均接受 `externalProjectReferences: true`，以纳入 face 聚合配置直接引用且位于 `<root>/packages` 之外的包。默认值为 false。该选项不会发现未引用的包，也不会追踪传递项目引用；face 选择、公开导出检查与发布校验仍然适用。
 +
- function catalogMessage(
-   messages: readonly UserMessage[],
- ): { message: UserMessage; entries: SkillCatalogSource['entries'] } | undefined {
-diff --git a/scripts/gen-cordis-catalog.ts b/scripts/gen-cordis-catalog.ts
-index 1bae81253b379591a9fd3c1ceab627f8e859c7a8..fbff4db84d18b511b50c03e528374ccb619322bc 100644
---- a/scripts/gen-cordis-catalog.ts
-+++ b/scripts/gen-cordis-catalog.ts
-@@ -462,6 +462,9 @@ export const LINK_MAP: Readonly<Record<string, string>> = {
-   SessionTitleSnapshot: 'session-title.md',
-   SkillCatalogSnapshot: 'skills.md',
-   SkillDefinition: 'skills.md',
-+  // @meta-intent:begin dsh-skill-manager (purpose: link the generic invocation-policy seam in generated API docs)
-+  SkillInvocationPolicy: 'skills.md',
-+  // @meta-intent:end dsh-skill-manager
-   SkillLookupOptions: 'skills.md',
-   SkillProvider: 'skills.md',
-   SkillProviderObservation: 'skills.md',
+ ### 在 tsdown 构建中运行生成
+
+ 包的 `./tsdown` 子路径为根 tsdown 配置提供 `typertPlugin()`：它在打包前转换 TypeScript 依赖中的标准装饰器，并在包输出根目录生成模型驱动的 face 产物。`package` 模式只生成当前打包的包；`workspace` 模式对每个显式贡献方各生成一次。
 diff --git a/packages/typert/generator/src/analyzer.ts b/packages/typert/generator/src/analyzer.ts
-index 79fcc7505d..e1792d3417 100644
+index f5d629a82f..702ab8d1a4 100644
 --- a/packages/typert/generator/src/analyzer.ts
 +++ b/packages/typert/generator/src/analyzer.ts
-@@ -77,6 +77,10 @@ export interface WorkspaceAnalyzerOptions {
+@@ -75,6 +75,8 @@ export interface WorkspaceAnalyzerOptions {
+   readonly faces?: readonly TypertFace[]
+   /** Whether to repeat TypeScript project diagnostics before model extraction. */
    readonly checkDiagnostics?: boolean
++  /** Allow direct face-aggregate project references outside root/packages; defaults to false. */
++  readonly externalProjectReferences?: boolean
    /** Whether missing annotations fail or are written before a clean re-analysis. */
    readonly mode?: AnalysisMode
-+  // @meta-intent:begin dsh-skill-manager (purpose: let an external Typert workspace opt into its explicit dependency references)
-+  /** Admit aggregate project references outside this workspace root. */
-+  readonly externalProjectReferences?: boolean
-+  // @meta-intent:end dsh-skill-manager
    /** Shared workspace memo; supply one instance to reuse parses across analyzers. */
-   readonly caches?: WorkspaceCaches
- }
-@@ -268,7 +272,7 @@ export class WorkspaceCaches {
+@@ -209,7 +211,7 @@ function defaultLibraryKey(fileName: string, languageVersionOrOptions: ts.Script
+ export class WorkspaceCaches {
+   /** Parsed tsconfig files by absolute config path. */
+   readonly configs = new Map<string, ParsedConfig>()
+-  /** Registration inventories keyed by root and aggregate config paths. */
++  /** Registration inventories keyed by root, aggregate config paths, and external-reference policy. */
+   readonly registrations = new Map<string, PackageRegistration[]>()
+   private readonly hosts = new Map<TypertFace, FaceProgramHost>()
+
+@@ -287,7 +289,7 @@ export class WorkspaceCaches {
  export class WorkspaceAnalyzer {
    private readonly options: Required<Pick<
      WorkspaceAnalyzerOptions,
 -    'root' | 'hostConfig' | 'clientConfig' | 'faces' | 'checkDiagnostics' | 'mode'
-+    'root' | 'hostConfig' | 'clientConfig' | 'faces' | 'checkDiagnostics' | 'mode' | 'externalProjectReferences'
++    'root' | 'hostConfig' | 'clientConfig' | 'faces' | 'checkDiagnostics' | 'externalProjectReferences' | 'mode'
    >> & Pick<WorkspaceAnalyzerOptions, 'packages'>
    private queuedEdit: SourceEdit | undefined
    private readonly crossFaceLinks = new Map<string, CrossFaceLink>()
-@@ -284,6 +288,9 @@ export class WorkspaceAnalyzer {
+@@ -302,6 +304,7 @@ export class WorkspaceAnalyzer {
+       clientConfig: options.clientConfig ?? 'tsconfig.client.json',
        faces: options.faces ?? ['host', 'client'],
        checkDiagnostics: options.checkDiagnostics ?? true,
-       mode: options.mode ?? 'check',
-+      // @meta-intent:begin dsh-skill-manager (purpose: keep external project references disabled unless requested)
 +      externalProjectReferences: options.externalProjectReferences ?? false,
-+      // @meta-intent:end dsh-skill-manager
+       mode: options.mode ?? 'check',
        ...(options.packages === undefined ? {} : { packages: options.packages }),
      }
-     this.caches = options.caches ?? new WorkspaceCaches()
-@@ -468,7 +475,10 @@ export class WorkspaceAnalyzer {
+@@ -474,7 +477,7 @@ export class WorkspaceAnalyzer {
+   }
+
+   private loadRegistrations(): PackageRegistration[] {
+-    const inventoryKey = `${this.options.root}\0${this.options.hostConfig}\0${this.options.clientConfig}`
++    const inventoryKey = `${this.options.root}\0${this.options.hostConfig}\0${this.options.clientConfig}\0${String(this.options.externalProjectReferences)}`
+     const cached = this.caches.registrations.get(inventoryKey)
+     if (cached !== undefined) return cached
+     const registrations: PackageRegistration[] = []
+@@ -485,7 +488,8 @@ export class WorkspaceAnalyzer {
        for (const reference of aggregate.parsed.projectReferences ?? []) {
          const configPath = projectConfigPath(reference.path)
          const packageRoot = dirname(configPath)
 -        if (!isWithin(realPath(packageRoot), join(this.options.root, 'packages'))) continue
-+        // @meta-intent:begin dsh-skill-manager (purpose: admit opted-in tree-external project references to Typert analysis)
-+        if (!isWithin(realPath(packageRoot), join(this.options.root, 'packages'))
-+          && !this.options.externalProjectReferences) continue
-+        // @meta-intent:end dsh-skill-manager
++        if (!this.options.externalProjectReferences
++          && !isWithin(realPath(packageRoot), join(this.options.root, 'packages'))) continue
          const manifestPath = join(packageRoot, 'package.json')
          if (!existsSync(manifestPath)) continue
          const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Record<string, unknown>
 diff --git a/packages/typert/generator/src/workspace.ts b/packages/typert/generator/src/workspace.ts
-index 50866dc8b1..a3395ba90f 100644
+index 50866dc8b1..6f6b79dfd1 100644
 --- a/packages/typert/generator/src/workspace.ts
 +++ b/packages/typert/generator/src/workspace.ts
-@@ -26,4 +26,8 @@ export interface WorkspaceTypertGeneratorOptions {
-    * merges) run regardless.
-    */
-   readonly checkDiagnostics?: boolean
-+  // @meta-intent:begin dsh-skill-manager (purpose: expose the external-project-reference opt-in to tree-external generators)
-+  /** Admit aggregate project references outside this workspace root. */
+@@ -18,6 +18,8 @@ export interface WorkspaceEmitResult extends ModelEmitResult {
+
+ /** Behavior switches for one {@link WorkspaceTypertGenerator}. */
+ export interface WorkspaceTypertGeneratorOptions {
++  /** Allow direct face-aggregate project references outside root/packages; defaults to false. */
 +  readonly externalProjectReferences?: boolean
-+  // @meta-intent:end dsh-skill-manager
- }
-@@ -53,6 +57,11 @@ export class WorkspaceTypertGenerator {
+   /**
+    * Run the per-package syntactic/semantic diagnostic pass before analysis
+    * (default true). Pass false only when the same orchestration already
+@@ -53,6 +55,7 @@ export class WorkspaceTypertGenerator {
      return new WorkspaceAnalyzer({
        root: this.root,
        caches: this.caches,
-+      // @meta-intent:begin dsh-skill-manager (purpose: apply the generator's external-project-reference opt-in during discovery)
-+      ...(this.options.externalProjectReferences === undefined
-+        ? {}
-+        : { externalProjectReferences: this.options.externalProjectReferences }),
-+      // @meta-intent:end dsh-skill-manager
++      ...(this.options.externalProjectReferences === undefined ? {} : { externalProjectReferences: this.options.externalProjectReferences }),
        ...(faces === undefined ? {} : { faces }),
      }).discoverPackages()
    }
-@@ -69,6 +78,11 @@ export class WorkspaceTypertGenerator {
+@@ -69,6 +72,7 @@ export class WorkspaceTypertGenerator {
        root: this.root,
        packages: selected,
        caches: this.caches,
-+      // @meta-intent:begin dsh-skill-manager (purpose: apply the generator's external-project-reference opt-in during emission)
-+      ...(this.options.externalProjectReferences === undefined
-+        ? {}
-+        : { externalProjectReferences: this.options.externalProjectReferences }),
-+      // @meta-intent:end dsh-skill-manager
++      ...(this.options.externalProjectReferences === undefined ? {} : { externalProjectReferences: this.options.externalProjectReferences }),
        ...(faces === undefined ? {} : { faces }),
        ...(this.options.checkDiagnostics === undefined ? {} : { checkDiagnostics: this.options.checkDiagnostics }),
      }).analyze()

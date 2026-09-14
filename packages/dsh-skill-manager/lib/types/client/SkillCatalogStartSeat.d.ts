@@ -17,7 +17,7 @@ export interface SkillCatalogStartSeatInjected {
     set: (sessionId: SessionId, enabled: boolean) => Promise<'saved' | 'started'>;
 }
 /** Full component props assembled by the hero slot renderer. */
-export type SkillCatalogStartSeatProps = PropsRuntime<'conversation.hero.skillCatalogStart'> & PropsLocale<'settings.skillManager'> & InjectFace<SkillCatalogStartSeatInjected>;
+export type SkillCatalogStartSeatProps = PropsRuntime<'conversation.hero.controls'> & PropsLocale<'settings.skillManager'> & InjectFace<SkillCatalogStartSeatInjected>;
 /**
  * Render the hero checkbox, or null when no blank session exists.
  * @param props - composed slot props.

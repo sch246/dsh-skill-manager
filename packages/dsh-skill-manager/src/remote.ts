@@ -9,12 +9,18 @@
 import type { Context } from '@deepseek-ai/cordis'
 import type {} from '@deepseek-ai/dsh-skill'
 import type { Session } from '@deepseek-ai/dsh-session'
+import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection'
+import { z } from 'zod'
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
 import type { SkillCatalogStartResult, SkillManagerList } from './types.ts'
 
 declare module '@deepseek-ai/dsh-session/types' {
   interface SessionEventMap {
-    /** Newest choice wins; absent means publish the catalog on the first model step. */
+    /**
+     * Blank-session choice; absent means publish on the first model step.
+     * @mode emit
+     * @param data - whether initial catalog publication is enabled.
+     */
     'skill/catalog-at-start': { enabled: boolean }
   }
 }
@@ -27,9 +33,36 @@ export interface SkillManagerRemoteDeps {
   readonly setDisabled: (name: string, disabled: boolean) => Promise<void>
 }
 
-/** Whether one session has started a turn; catalog-at-start choices stop then. */
-function sessionHasTurn(session: Session): boolean {
-  return session.events.some(event => event.type === 'turn/start')
+declare module '@deepseek-ai/dsh-session-projection/types' {
+  interface SessionProjectionStateMap {
+    skillManagerCatalogStart: { enabled: boolean; started: boolean; stepped: boolean }
+  }
+}
+
+/** Logged catalog preference and immutable turn/step milestones, restored by the projection registry. */
+export const catalogStartProjection: ProjectionDefinition<'skillManagerCatalogStart'> = {
+  key: 'skillManagerCatalogStart',
+  stateVersion: 0,
+  stateSchema: z.object({ enabled: z.boolean(), started: z.boolean(), stepped: z.boolean() }),
+  init: () => ({ enabled: true, started: false, stepped: false }),
+  apply: (state, event) => {
+    if (event.type === 'skill/catalog-at-start' && !state.started) return { ...state, enabled: event.data.enabled }
+    if (event.type === 'turn/start' && !state.started) return { ...state, started: true }
+    if (event.type === 'step/start' && !state.stepped) return { ...state, stepped: true }
+    return state
+  },
+}
+
+/**
+ * Read required catalog state from the plugin's registered projection.
+ * @param ctx - context containing the projection registry.
+ * @param session - session whose choice is requested.
+ * @returns the current choice and immutable milestones.
+ */
+export function catalogStartState(ctx: Context, session: Session) {
+  const state = ctx.sessionProjections.stateOf(session, 'skillManagerCatalogStart')
+  if (state === undefined) throw new Error('skill-manager: catalog projection is unavailable')
+  return state
 }
 
 /** Management Remote addressed by `sessionId` for the per-session choice. */
@@ -44,7 +77,7 @@ export class SkillManagerRemote extends TypertRemoteService {
 
   /**
    * Serve the complete invocation-neutral catalog with current disabled state.
-   * @returns one sorted row per winning skill across every registry layer.
+   * @returns sorted rows for every registered source across all registry layers.
    */
   @Remote('list')
   async list(): Promise<SkillManagerList> {
@@ -54,6 +87,9 @@ export class SkillManagerRemote extends TypertRemoteService {
       skills: skills.map(skill => ({
         name: skill.name,
         description: skill.description,
+        source: skill.source,
+        provider: skill.provider,
+        ...(skill.path === undefined ? {} : { path: skill.path }),
         disabled: disabled[skill.name] === true,
       })),
     }
@@ -79,7 +115,7 @@ export class SkillManagerRemote extends TypertRemoteService {
    */
   @Remote('catalogAtStart')
   catalogAtStart(session: Session): boolean {
-    return catalogStartEnabled(session.events)
+    return catalogStartState(this.ctx, session).enabled
   }
 
   /**
@@ -92,17 +128,8 @@ export class SkillManagerRemote extends TypertRemoteService {
    */
   @Remote('setCatalogAtStart')
   setCatalogAtStart(session: Session, enabled: boolean): SkillCatalogStartResult {
-    if (sessionHasTurn(session)) return { outcome: 'started' }
-    session.append('skill/catalog-at-start', { enabled })
+    if (catalogStartState(this.ctx, session).started) return { outcome: 'started' }
+    session.append('skill/catalog-at-start', { enabled }, { ignorable: true })
     return { outcome: 'saved', enabled }
   }
-}
-
-/** The per-session first-step catalog choice, newest event winning; absent means inject. */
-function catalogStartEnabled(events: readonly Session['events'][number][]): boolean {
-  for (let index = events.length - 1; index >= 0; index -= 1) {
-    const event = events[index]
-    if (event?.type === 'skill/catalog-at-start') return event.data.enabled
-  }
-  return true
 }

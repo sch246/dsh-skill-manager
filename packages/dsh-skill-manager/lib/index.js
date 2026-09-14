@@ -1,5 +1,6 @@
 import { isSkillName } from "@deepseek-ai/dsh-skill";
 import z from "@deepseek-ai/schemastery";
+import { z as z$1 } from "zod";
 import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
 //#region lib/types/remote.js
 /**
@@ -49,9 +50,46 @@ var __esDecorate = function(ctor, descriptorIn, decorators, contextIn, initializ
 	if (target) Object.defineProperty(target, contextIn.name, descriptor);
 	done = true;
 };
-/** Whether one session has started a turn; catalog-at-start choices stop then. */
-function sessionHasTurn(session) {
-	return session.events.some((event) => event.type === "turn/start");
+/** Logged catalog preference and immutable turn/step milestones, restored by the projection registry. */
+const catalogStartProjection = {
+	key: "skillManagerCatalogStart",
+	stateVersion: 0,
+	stateSchema: z$1.object({
+		enabled: z$1.boolean(),
+		started: z$1.boolean(),
+		stepped: z$1.boolean()
+	}),
+	init: () => ({
+		enabled: true,
+		started: false,
+		stepped: false
+	}),
+	apply: (state, event) => {
+		if (event.type === "skill/catalog-at-start" && !state.started) return {
+			...state,
+			enabled: event.data.enabled
+		};
+		if (event.type === "turn/start" && !state.started) return {
+			...state,
+			started: true
+		};
+		if (event.type === "step/start" && !state.stepped) return {
+			...state,
+			stepped: true
+		};
+		return state;
+	}
+};
+/**
+* Read required catalog state from the plugin's registered projection.
+* @param ctx - context containing the projection registry.
+* @param session - session whose choice is requested.
+* @returns the current choice and immutable milestones.
+*/
+function catalogStartState(ctx, session) {
+	const state = ctx.sessionProjections.stateOf(session, "skillManagerCatalogStart");
+	if (state === void 0) throw new Error("skill-manager: catalog projection is unavailable");
+	return state;
 }
 /** Management Remote addressed by `sessionId` for the per-session choice. */
 let SkillManagerRemote = (() => {
@@ -130,7 +168,7 @@ let SkillManagerRemote = (() => {
 		}
 		/**
 		* Serve the complete invocation-neutral catalog with current disabled state.
-		* @returns one sorted row per winning skill across every registry layer.
+		* @returns sorted rows for every registered source across all registry layers.
 		*/
 		async list() {
 			const skills = await this.ctx.skills.listAll();
@@ -138,6 +176,9 @@ let SkillManagerRemote = (() => {
 			return { skills: skills.map((skill) => ({
 				name: skill.name,
 				description: skill.description,
+				source: skill.source,
+				provider: skill.provider,
+				...skill.path === void 0 ? {} : { path: skill.path },
 				disabled: disabled[skill.name] === true
 			})) };
 		}
@@ -158,7 +199,7 @@ let SkillManagerRemote = (() => {
 		* @returns whether the first step injects the catalog; `true` while unset.
 		*/
 		catalogAtStart(session) {
-			return catalogStartEnabled(session.events);
+			return catalogStartState(this.ctx, session).enabled;
 		}
 		/**
 		* Record whether this session's first model step injects the skill catalog.
@@ -169,8 +210,8 @@ let SkillManagerRemote = (() => {
 		* @returns the recorded choice, or `started` when a turn already ran.
 		*/
 		setCatalogAtStart(session, enabled) {
-			if (sessionHasTurn(session)) return { outcome: "started" };
-			session.append("skill/catalog-at-start", { enabled });
+			if (catalogStartState(this.ctx, session).started) return { outcome: "started" };
+			session.append("skill/catalog-at-start", { enabled }, { ignorable: true });
 			return {
 				outcome: "saved",
 				enabled
@@ -178,14 +219,6 @@ let SkillManagerRemote = (() => {
 		}
 	};
 })();
-/** The per-session first-step catalog choice, newest event winning; absent means inject. */
-function catalogStartEnabled(events) {
-	for (let index = events.length - 1; index >= 0; index -= 1) {
-		const event = events[index];
-		if (event?.type === "skill/catalog-at-start") return event.data.enabled;
-	}
-	return true;
-}
 //#endregion
 //#region lib/types/index.js
 /**
@@ -201,7 +234,7 @@ function catalogStartEnabled(events) {
 */
 const name = "skill-manager";
 /** Required service: the skill registry this policy governs. */
-const inject = ["skills"];
+const inject = ["skills", "sessionProjections"];
 /** Settings namespace carrying the user's disabled-skill table. */
 const SKILL_MANAGER_NAMESPACE = "skill-manager";
 /** Schema of the settings section: kebab-case skill name to disabled flag. */
@@ -229,6 +262,12 @@ function validateSettings(value) {
 * @param ctx - host-plane plugin context.
 */
 function apply(ctx) {
+	ctx.sessionProjections.register(catalogStartProjection);
+	ctx.on("skills/initial-catalog", async (agent, next) => {
+		const allowed = await next();
+		const state = catalogStartState(ctx, agent.session);
+		return allowed && (state.stepped || state.enabled);
+	});
 	let current = () => DEFAULT_SETTINGS;
 	const deps = {
 		current: () => current(),
@@ -264,12 +303,9 @@ function apply(ctx) {
 			input: { hint: "list | enable <skill> | disable <skill>" },
 			handler: async ({ agent, rawInput }) => {
 				const input = rawInput.trim();
-				const lookup = {
-					scope: agent,
-					cwd: agent.session.header.cwd
-				};
+				const lookup = { cwd: agent.session.header.cwd };
 				if (input === "list") {
-					const skills = await ctx.skills.list(lookup);
+					const skills = await ctx.skills.listAll(lookup);
 					const { disabled } = deps.current();
 					if (skills.length === 0) return {
 						kind: "success",
@@ -277,7 +313,7 @@ function apply(ctx) {
 					};
 					return {
 						kind: "success",
-						text: skills.map((skill) => `- ${skill.name}${disabled[skill.name] === true ? " (disabled)" : ""}: ${skill.description}`).join("\n")
+						text: skills.map((skill) => `- ${skill.name} [${skill.source}; ${skill.provider}]${disabled[skill.name] === true ? " (disabled)" : ""}: ${skill.description}`).join("\n")
 					};
 				}
 				const match = /^(enable|disable) ([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(input);
@@ -287,10 +323,6 @@ function apply(ctx) {
 				};
 				const disable = match[1] === "disable";
 				const skillName = match[2];
-				if (!(await ctx.skills.list(lookup)).some((skill) => skill.name === skillName)) return {
-					kind: "error",
-					text: `unknown skill "${skillName}"`
-				};
 				await deps.setDisabled(skillName, disable);
 				return {
 					kind: "success",

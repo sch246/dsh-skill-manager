@@ -17,6 +17,12 @@ export interface SkillManagerEntry {
   readonly name: string
   /** Short routing description shown by the settings surface. */
   readonly description: string
+  /** Provider source bucket. */
+  readonly source: string
+  /** Provider registration name. */
+  readonly provider: string
+  /** Instruction file when supplied by the provider. */
+  readonly path?: string
   /** Whether the skill is currently fully disabled. */
   readonly disabled: boolean
 }

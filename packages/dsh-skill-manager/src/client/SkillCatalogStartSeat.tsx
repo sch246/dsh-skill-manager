@@ -22,7 +22,7 @@ export interface SkillCatalogStartSeatInjected {
 
 /** Full component props assembled by the hero slot renderer. */
 export type SkillCatalogStartSeatProps =
-  PropsRuntime<'conversation.hero.skillCatalogStart'>
+  PropsRuntime<'conversation.hero.controls'>
   & PropsLocale<'settings.skillManager'>
   & InjectFace<SkillCatalogStartSeatInjected>
 

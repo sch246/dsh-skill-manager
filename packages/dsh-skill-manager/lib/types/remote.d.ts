@@ -7,11 +7,16 @@
  */
 import type { Context } from '@deepseek-ai/cordis';
 import type { Session } from '@deepseek-ai/dsh-session';
+import type { ProjectionDefinition } from '@deepseek-ai/dsh-session-projection';
 import { TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
 import type { SkillCatalogStartResult, SkillManagerList } from './types.ts';
 declare module '@deepseek-ai/dsh-session/types' {
     interface SessionEventMap {
-        /** Newest choice wins; absent means publish the catalog on the first model step. */
+        /**
+         * Blank-session choice; absent means publish on the first model step.
+         * @mode emit
+         * @param data - whether initial catalog publication is enabled.
+         */
         'skill/catalog-at-start': {
             enabled: boolean;
         };
@@ -26,6 +31,28 @@ export interface SkillManagerRemoteDeps {
     /** Persist one skill's disabled flag through the settings seam. */
     readonly setDisabled: (name: string, disabled: boolean) => Promise<void>;
 }
+declare module '@deepseek-ai/dsh-session-projection/types' {
+    interface SessionProjectionStateMap {
+        skillManagerCatalogStart: {
+            enabled: boolean;
+            started: boolean;
+            stepped: boolean;
+        };
+    }
+}
+/** Logged catalog preference and immutable turn/step milestones, restored by the projection registry. */
+export declare const catalogStartProjection: ProjectionDefinition<'skillManagerCatalogStart'>;
+/**
+ * Read required catalog state from the plugin's registered projection.
+ * @param ctx - context containing the projection registry.
+ * @param session - session whose choice is requested.
+ * @returns the current choice and immutable milestones.
+ */
+export declare function catalogStartState(ctx: Context, session: Session): {
+    enabled: boolean;
+    started: boolean;
+    stepped: boolean;
+};
 /** Management Remote addressed by `sessionId` for the per-session choice. */
 export declare class SkillManagerRemote extends TypertRemoteService {
     private readonly deps;
@@ -36,7 +63,7 @@ export declare class SkillManagerRemote extends TypertRemoteService {
     constructor(ctx: Context, deps: SkillManagerRemoteDeps);
     /**
      * Serve the complete invocation-neutral catalog with current disabled state.
-     * @returns one sorted row per winning skill across every registry layer.
+     * @returns sorted rows for every registered source across all registry layers.
      */
     list(): Promise<SkillManagerList>;
     /**

@@ -4,8 +4,6 @@ set -euo pipefail
 : "${DSH_HOME:?set DSH_HOME}"
 : "${DSH_PROFILE:?set DSH_PROFILE}"
 : "${DSH_CHECKOUT:?set DSH_CHECKOUT}"
-TSC="${DSH_BUILD_TOOLS:-$DSH_CHECKOUT/node_modules}/typescript/bin/tsc"
-TSDOWN="${DSH_BUILD_TOOLS:-$DSH_CHECKOUT/node_modules}/tsdown/dist/run.mjs"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGE_NAME='@deepseek-ai/dsh-skill-manager'
@@ -34,9 +32,7 @@ fi
 node "$CHECKOUT/apps/cli/lib/bin.js" plugin --profile "$DSH_PROFILE" remove "$PACKAGE_NAME"
 
 git -C "$CHECKOUT" apply --reverse "$PATCH"
-(cd "$CHECKOUT" && node --import tsx/esm scripts/gen-persistence-catalog.ts && node --import tsx/esm scripts/gen-client-catalog.ts && node --import tsx/esm scripts/gen-cordis-api.ts)
-(cd "$CHECKOUT" && node --max-old-space-size=4096 "$TSC" -b tsconfig.host.json && node "$TSDOWN" --env.DSH_BUILD_FACE host)
-(cd "$CHECKOUT" && (cd packages/client/ui-conversation && node "$TSDOWN"))
+node "$ROOT/scripts/build-host.mjs"
 rm "$STATE_FILE"
 
 echo "uninstall: removed owned contribution; no service restart was performed"

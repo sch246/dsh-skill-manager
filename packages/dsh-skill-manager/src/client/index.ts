@@ -74,8 +74,9 @@ export async function apply(ctx: Context): Promise<void> {
       return result.value.outcome
     }
     const seatInjected = (): SkillCatalogStartSeatInjected => ({ read, set })
-    scope.slots.inject('conversation.hero.skillCatalogStart', () => scope.slots.register({
-      name: 'conversation.hero.skillCatalogStart',
+    scope.slots.inject('conversation.hero.controls', () => scope.slots.register({
+      name: 'conversation.hero.controls',
+      id: 'skill-catalog-start',
       locale: NS,
       inject: seatInjected,
     }, SkillCatalogStartSeat))

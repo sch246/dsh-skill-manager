@@ -7,6 +7,9 @@ const _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema = z.object(
   'skills': z.array(z.object({
   'name': z.string().readonly(),
   'description': z.string().readonly(),
+  'source': z.string().readonly(),
+  'provider': z.string().readonly(),
+  'path': z.string().readonly().optional(),
   'disabled': z.boolean().readonly(),
 })).readonly(),
 })
@@ -24,6 +27,9 @@ const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema = z.
   'skills': z.array(z.object({
   'name': z.string().readonly(),
   'description': z.string().readonly(),
+  'source': z.string().readonly(),
+  'provider': z.string().readonly(),
+  'path': z.string().readonly().optional(),
   'disabled': z.boolean().readonly(),
 })).readonly(),
 })
@@ -55,7 +61,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@deepseek-ai/dsh-skill-manager#skillManager/catalogAtStart:result',
         schema: _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema,
       },
-      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":81,"column":3},
+      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":117,"column":3},
     },
     {
       id: '@deepseek-ai/dsh-skill-manager#skillManager/list',
@@ -70,7 +76,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@deepseek-ai/dsh-skill-manager/types#SkillManagerList',
         schema: _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema,
       },
-      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":50,"column":9},
+      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":83,"column":9},
     },
     {
       id: '@deepseek-ai/dsh-skill-manager#skillManager/setCatalogAtStart',
@@ -106,7 +112,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@deepseek-ai/dsh-skill-manager/types#SkillCatalogStartResult',
         schema: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema,
       },
-      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":94,"column":3},
+      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":130,"column":3},
     },
     {
       id: '@deepseek-ai/dsh-skill-manager#skillManager/setDisabled',
@@ -141,7 +147,7 @@ export const TYPERT_REMOTE = {
         typeSymbol: '@deepseek-ai/dsh-skill-manager/types#SkillManagerList',
         schema: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema,
       },
-      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":70,"column":9},
+      sourceLocation: {"file":"packages/dsh-skill-manager/src/remote.ts","line":106,"column":9},
     },
   ],
 }

@@ -39,10 +39,35 @@ var __esDecorate = (this && this.__esDecorate) || function (ctor, descriptorIn, 
     if (target) Object.defineProperty(target, contextIn.name, descriptor);
     done = true;
 };
+import { z } from 'zod';
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol';
-/** Whether one session has started a turn; catalog-at-start choices stop then. */
-function sessionHasTurn(session) {
-    return session.events.some(event => event.type === 'turn/start');
+/** Logged catalog preference and immutable turn/step milestones, restored by the projection registry. */
+export const catalogStartProjection = {
+    key: 'skillManagerCatalogStart',
+    stateVersion: 0,
+    stateSchema: z.object({ enabled: z.boolean(), started: z.boolean(), stepped: z.boolean() }),
+    init: () => ({ enabled: true, started: false, stepped: false }),
+    apply: (state, event) => {
+        if (event.type === 'skill/catalog-at-start' && !state.started)
+            return { ...state, enabled: event.data.enabled };
+        if (event.type === 'turn/start' && !state.started)
+            return { ...state, started: true };
+        if (event.type === 'step/start' && !state.stepped)
+            return { ...state, stepped: true };
+        return state;
+    },
+};
+/**
+ * Read required catalog state from the plugin's registered projection.
+ * @param ctx - context containing the projection registry.
+ * @param session - session whose choice is requested.
+ * @returns the current choice and immutable milestones.
+ */
+export function catalogStartState(ctx, session) {
+    const state = ctx.sessionProjections.stateOf(session, 'skillManagerCatalogStart');
+    if (state === undefined)
+        throw new Error('skill-manager: catalog projection is unavailable');
+    return state;
 }
 /** Management Remote addressed by `sessionId` for the per-session choice. */
 let SkillManagerRemote = (() => {
@@ -76,7 +101,7 @@ let SkillManagerRemote = (() => {
         }
         /**
          * Serve the complete invocation-neutral catalog with current disabled state.
-         * @returns one sorted row per winning skill across every registry layer.
+         * @returns sorted rows for every registered source across all registry layers.
          */
         async list() {
             const skills = await this.ctx.skills.listAll();
@@ -85,6 +110,9 @@ let SkillManagerRemote = (() => {
                 skills: skills.map(skill => ({
                     name: skill.name,
                     description: skill.description,
+                    source: skill.source,
+                    provider: skill.provider,
+                    ...(skill.path === undefined ? {} : { path: skill.path }),
                     disabled: disabled[skill.name] === true,
                 })),
             };
@@ -106,7 +134,7 @@ let SkillManagerRemote = (() => {
          * @returns whether the first step injects the catalog; `true` while unset.
          */
         catalogAtStart(session) {
-            return catalogStartEnabled(session.events);
+            return catalogStartState(this.ctx, session).enabled;
         }
         /**
          * Record whether this session's first model step injects the skill catalog.
@@ -117,21 +145,12 @@ let SkillManagerRemote = (() => {
          * @returns the recorded choice, or `started` when a turn already ran.
          */
         setCatalogAtStart(session, enabled) {
-            if (sessionHasTurn(session))
+            if (catalogStartState(this.ctx, session).started)
                 return { outcome: 'started' };
-            session.append('skill/catalog-at-start', { enabled });
+            session.append('skill/catalog-at-start', { enabled }, { ignorable: true });
             return { outcome: 'saved', enabled };
         }
     };
 })();
 export { SkillManagerRemote };
-/** The per-session first-step catalog choice, newest event winning; absent means inject. */
-function catalogStartEnabled(events) {
-    for (let index = events.length - 1; index >= 0; index -= 1) {
-        const event = events[index];
-        if (event?.type === 'skill/catalog-at-start')
-            return event.data.enabled;
-    }
-    return true;
-}
 //# sourceMappingURL=remote.js.map

@@ -50,8 +50,9 @@ export async function apply(ctx) {
             return result.value.outcome;
         };
         const seatInjected = () => ({ read, set });
-        scope.slots.inject('conversation.hero.skillCatalogStart', () => scope.slots.register({
-            name: 'conversation.hero.skillCatalogStart',
+        scope.slots.inject('conversation.hero.controls', () => scope.slots.register({
+            name: 'conversation.hero.controls',
+            id: 'skill-catalog-start',
             locale: NS,
             inject: seatInjected,
         }, SkillCatalogStartSeat));

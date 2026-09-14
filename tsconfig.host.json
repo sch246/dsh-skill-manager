@@ -5,6 +5,8 @@
     { "path": "./harness/vendor/cordis" },
     { "path": "./harness/vendor/schemastery" },
     { "path": "./harness/packages/core/session" },
+    { "path": "./harness/packages/session/session-projection" },
+    { "path": "./harness/packages/skill/tool-skill" },
     { "path": "./harness/packages/interaction/commands" },
     { "path": "./harness/packages/settings/settings" },
     { "path": "./harness/packages/skill/skill" },

@@ -15,8 +15,10 @@ import type {} from '@deepseek-ai/dsh-commands'
 import { isSkillName, type SkillInvocationPolicy } from '@deepseek-ai/dsh-skill'
 import type {} from '@deepseek-ai/dsh-skill'
 import type {} from '@deepseek-ai/dsh-settings'
+import type {} from '@deepseek-ai/dsh-tool-skill'
+import type {} from '@deepseek-ai/dsh-session-projection'
 import z from '@deepseek-ai/schemastery'
-import { SkillManagerRemote } from './remote.ts'
+import { SkillManagerRemote, catalogStartProjection, catalogStartState } from './remote.ts'
 import type { SkillManagerRemoteDeps } from './remote.ts'
 import type { SkillManagerSettings } from './types.ts'
 
@@ -26,7 +28,7 @@ export { SkillManagerRemote } from './remote.ts'
 export const name = 'skill-manager'
 
 /** Required service: the skill registry this policy governs. */
-export const inject = ['skills']
+export const inject = ['skills', 'sessionProjections']
 
 /** Settings namespace carrying the user's disabled-skill table. */
 export const SKILL_MANAGER_NAMESPACE = 'skill-manager'
@@ -69,6 +71,12 @@ function validateSettings(value: SkillManagerSettings): void {
  * @param ctx - host-plane plugin context.
  */
 export function apply(ctx: Context): void {
+  ctx.sessionProjections.register(catalogStartProjection)
+  ctx.on('skills/initial-catalog', async (agent, next) => {
+    const allowed = await next()
+    const state = catalogStartState(ctx, agent.session)
+    return allowed && (state.stepped || state.enabled)
+  })
   let current: () => SkillManagerSettings = () => DEFAULT_SETTINGS
   const deps: SkillManagerRemoteDeps = {
     current: () => current(),
@@ -101,15 +109,15 @@ export function apply(ctx: Context): void {
       input: { hint: 'list | enable <skill> | disable <skill>' },
       handler: async ({ agent, rawInput }) => {
         const input = rawInput.trim()
-        const lookup = { scope: agent, cwd: agent.session.header.cwd }
+        const lookup = { cwd: agent.session.header.cwd }
         if (input === 'list') {
-          const skills = await ctx.skills.list(lookup)
+          const skills = await ctx.skills.listAll(lookup)
           const { disabled } = deps.current()
           if (skills.length === 0) return { kind: 'success', text: 'no skills available' }
           return {
             kind: 'success',
             text: skills.map(skill =>
-              `- ${skill.name}${disabled[skill.name] === true ? ' (disabled)' : ''}: ${skill.description}`).join('\n'),
+              `- ${skill.name} [${skill.source}; ${skill.provider}]${disabled[skill.name] === true ? ' (disabled)' : ''}: ${skill.description}`).join('\n'),
           }
         }
         const match = /^(enable|disable) ([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(input)
@@ -118,10 +126,6 @@ export function apply(ctx: Context): void {
         }
         const disable = match[1] === 'disable'
         const skillName = match[2]
-        const skills = await ctx.skills.list(lookup)
-        if (!skills.some(skill => skill.name === skillName)) {
-          return { kind: 'error', text: `unknown skill "${skillName}"` }
-        }
         await deps.setDisabled(skillName, disable)
         return { kind: 'success', text: `skill ${skillName} ${disable ? 'disabled' : 'enabled'}` }
       },
