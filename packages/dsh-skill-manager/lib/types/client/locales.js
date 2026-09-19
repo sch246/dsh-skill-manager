@@ -14,6 +14,7 @@ export const zh = {
     toggleAria: '切换启用状态',
     seatLabel: '会话开始时注入技能目录',
     seatHint: '关闭后，技能目录会在后续步骤注入',
+    seatError: '暂时无法读取或保存目录选项。',
 };
 /** English dictionary checked against the Chinese key set. */
 export const en = {
@@ -30,5 +31,6 @@ export const en = {
     toggleAria: 'Toggle',
     seatLabel: 'Inject the skill catalog at session start',
     seatHint: 'When off, the catalog is injected on a later step',
+    seatError: 'The catalog preference could not be read or saved.',
 };
 //# sourceMappingURL=locales.js.map

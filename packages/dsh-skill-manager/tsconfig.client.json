@@ -5,13 +5,14 @@
     "outDir": "lib/types/client",
     "tsBuildInfoFile": "lib/types/client/tsconfig.tsbuildinfo"
   },
-  "include": ["src/client", "src/css-modules.d.ts"],
+  "include": ["src/client"],
   "references": [
     { "path": "../../harness/vendor/cordis" },
     { "path": "../../harness/packages/api/remotes/tsconfig.client.json" },
     { "path": "../../harness/packages/client/locale" },
     { "path": "../../harness/packages/client/ui-conversation" },
     { "path": "../../harness/packages/client/ui-renderer" },
+    { "path": "../../harness/packages/client/ui-session" },
     { "path": "../../harness/packages/client/ui-settings" },
     { "path": "../../harness/packages/client/ui-slots" }
   ]

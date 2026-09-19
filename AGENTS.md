@@ -17,6 +17,6 @@ This repository hosts an embedded intent package and an installable DeepSeek Har
 
 - Semantic root: `.intent/`; read `.intent/state/STATE.json` and its selected protocol before changing lifecycle or compatibility behavior.
 - Installable package root: `packages/dsh-skill-manager/`.
-- The package owns `patches/deepseek-harness.patch`; Git paths and hunk context locate each contribution, while the exact patch digest and Git-private receipt written by `scripts/apply.sh` are the removal authority. Host capability names remain generic.
+- The package consumes the selected Host's skill-policy, catalog-publication, Session, Remote and UI extension interfaces. Setup and removal never patch or rebuild Harness. Historical patch receipts are inspection evidence, not authority to reverse current Host source.
 - Shared generated catalogs are regenerated from current source contributions and are not statically owned by this package.
 - Do not restart `dsh-web`, publish, push, or mutate a remote without explicit user authority.

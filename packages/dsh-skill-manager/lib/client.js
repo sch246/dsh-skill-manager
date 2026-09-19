@@ -6,7 +6,7 @@ window.__ModuleLoader__.load({
 		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/core.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/core.js
 		var _a$1;
 		function $constructor(name, initializer, params) {
 			function init(inst, def) {
@@ -65,7 +65,7 @@ window.__ModuleLoader__.load({
 			return globalConfig;
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/util.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/util.js
 		function getEnumValues(entries) {
 			const numericValues = Object.values(entries).filter((v) => typeof v === "number");
 			return Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
@@ -195,7 +195,6 @@ window.__ModuleLoader__.load({
 				return shape[k]._zod.optin === "optional" && shape[k]._zod.optout === "optional";
 			});
 		}
-		Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER, -Number.MAX_VALUE, Number.MAX_VALUE;
 		function pick(schema, mask) {
 			const currDef = schema._zod.def;
 			const checks = currDef.checks;
@@ -366,7 +365,7 @@ window.__ModuleLoader__.load({
 			return { ...iss };
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/errors.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/errors.js
 		const initializer$1 = (inst, def) => {
 			inst.name = "$ZodError";
 			Object.defineProperty(inst, "_zod", {
@@ -426,7 +425,7 @@ window.__ModuleLoader__.load({
 			return fieldErrors;
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/parse.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/parse.js
 		const _parse = (_Err) => (schema, value, _ctx, _params) => {
 			const ctx = _ctx ? {
 				..._ctx,
@@ -540,7 +539,7 @@ window.__ModuleLoader__.load({
 			return _safeParseAsync(_Err)(schema, value, _ctx);
 		};
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/regexes.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/regexes.js
 		/**
 		* @deprecated CUID v1 is deprecated by its authors due to information leakage
 		* (timestamps embedded in the id). Use {@link cuid2} instead.
@@ -602,7 +601,7 @@ window.__ModuleLoader__.load({
 		const lowercase = /^[^A-Z]*$/;
 		const uppercase = /^[^a-z]*$/;
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/checks.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/checks.js
 		const $ZodCheck = /*@__PURE__*/ $constructor("$ZodCheck", (inst, def) => {
 			var _a;
 			inst._zod ?? (inst._zod = {});
@@ -821,7 +820,7 @@ window.__ModuleLoader__.load({
 			};
 		});
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/doc.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/doc.js
 		var Doc = class {
 			constructor(args = []) {
 				this.content = [];
@@ -852,14 +851,14 @@ window.__ModuleLoader__.load({
 			}
 		};
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/versions.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/versions.js
 		const version = {
 			major: 4,
 			minor: 4,
 			patch: 3
 		};
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/schemas.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/schemas.js
 		const $ZodType = /*@__PURE__*/ $constructor("$ZodType", (inst, def) => {
 			var _a;
 			inst ?? (inst = {});
@@ -1956,7 +1955,7 @@ window.__ModuleLoader__.load({
 			}
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/registries.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/registries.js
 		var _a;
 		var $ZodRegistry = class {
 			constructor() {
@@ -2003,7 +2002,7 @@ window.__ModuleLoader__.load({
 		(_a = globalThis).__zod_globalRegistry ?? (_a.__zod_globalRegistry = registry());
 		const globalRegistry = globalThis.__zod_globalRegistry;
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/api.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/api.js
 		// @__NO_SIDE_EFFECTS__
 		function _string(Class, params) {
 			return new Class({
@@ -2446,7 +2445,7 @@ window.__ModuleLoader__.load({
 			return ch;
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/to-json-schema.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/to-json-schema.js
 		function initializeContext(params) {
 			let target = params?.target ?? "draft-2020-12";
 			if (target === "draft-4") target = "draft-04";
@@ -2741,7 +2740,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			return finalize(ctx, schema);
 		};
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/json-schema-processors.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/core/json-schema-processors.js
 		const formatMap = {
 			guid: "uuid",
 			url: "uri",
@@ -2951,7 +2950,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			seen.ref = def.innerType;
 		};
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/iso.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/iso.js
 		const ZodISODateTime = /*@__PURE__*/ $constructor("ZodISODateTime", (inst, def) => {
 			$ZodISODateTime.init(inst, def);
 			ZodStringFormat.init(inst, def);
@@ -2981,7 +2980,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			return /* @__PURE__ */ _isoDuration(ZodISODuration, params);
 		}
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/errors.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/errors.js
 		const initializer = (inst, issues) => {
 			$ZodError.init(inst, issues);
 			inst.name = "ZodError";
@@ -3003,7 +3002,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		};
 		const ZodRealError = /*@__PURE__*/ $constructor("ZodError", initializer, { Parent: Error });
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/parse.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/parse.js
 		const parse = /* @__PURE__ */ _parse(ZodRealError);
 		const parseAsync = /* @__PURE__ */ _parseAsync(ZodRealError);
 		const safeParse = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -3017,7 +3016,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		const safeEncodeAsync = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 		const safeDecodeAsync = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 		//#endregion
-		//#region ../../../dsh-harness-skill-current/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/schemas.js
+		//#region ../../../dsh-harness-0.1.6-integration/node_modules/.pnpm/zod@4.4.3/node_modules/zod/v4/classic/schemas.js
 		const _installedGroups = /* @__PURE__ */ new WeakMap();
 		function _installLazyMethods(inst, group, methods) {
 			const proto = Object.getPrototypeOf(inst);
@@ -3724,9 +3723,12 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		}
 		//#endregion
 		//#region lib/typert.remote-client.js
-		const _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema = intersection(string(), unknown());
-		const _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema = boolean();
-		const _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema = object({ "skills": array(object({
+		let _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema$value ??= intersection(string(), unknown());
+		let _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema$value ??= boolean();
+		let _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema$value ??= object({ "skills": array(object({
 			"name": string().readonly(),
 			"description": string().readonly(),
 			"source": string().readonly(),
@@ -3734,15 +3736,21 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			"path": string().readonly().optional(),
 			"disabled": boolean().readonly()
 		})).readonly() });
-		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema = intersection(string(), unknown());
-		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema = boolean();
-		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema = union([object({
+		let _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema$value ??= intersection(string(), unknown());
+		let _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema$value ??= boolean();
+		let _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema$value ??= union([object({
 			"outcome": literal("saved").readonly(),
 			"enabled": boolean().readonly()
 		}), object({ "outcome": literal("started").readonly() })]);
-		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema = string();
-		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema = boolean();
-		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema = object({ "skills": array(object({
+		let _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema$value ??= string();
+		let _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema$value ??= boolean();
+		let _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema$value;
+		const _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema = () => _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema$value ??= object({ "skills": array(object({
 			"name": string().readonly(),
 			"description": string().readonly(),
 			"source": string().readonly(),
@@ -3767,13 +3775,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 						codec: {
 							mode: "strict",
 							typeSymbol: "@deepseek-ai/dsh-session/types#SessionId",
-							schema: _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema
+							create: _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_parameter_0$schema
 						}
 					}],
 					result: {
 						mode: "strict",
 						typeSymbol: "@deepseek-ai/dsh-skill-manager#skillManager/catalogAtStart:result",
-						schema: _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema
+						create: _deepseek_ai_dsh_skill_manager_skillManager_catalogAtStart_result$schema
 					},
 					sourceLocation: {
 						"file": "packages/dsh-skill-manager/src/remote.ts",
@@ -3791,7 +3799,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 					result: {
 						mode: "strict",
 						typeSymbol: "@deepseek-ai/dsh-skill-manager/types#SkillManagerList",
-						schema: _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema
+						create: _deepseek_ai_dsh_skill_manager_skillManager_list_result$schema
 					},
 					sourceLocation: {
 						"file": "packages/dsh-skill-manager/src/remote.ts",
@@ -3813,7 +3821,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 						codec: {
 							mode: "strict",
 							typeSymbol: "@deepseek-ai/dsh-session/types#SessionId",
-							schema: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema
+							create: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_0$schema
 						}
 					}, {
 						name: "enabled",
@@ -3822,13 +3830,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 						codec: {
 							mode: "strict",
 							typeSymbol: "@deepseek-ai/dsh-skill-manager#skillManager/setCatalogAtStart:enabled",
-							schema: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema
+							create: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_parameter_1$schema
 						}
 					}],
 					result: {
 						mode: "strict",
 						typeSymbol: "@deepseek-ai/dsh-skill-manager/types#SkillCatalogStartResult",
-						schema: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema
+						create: _deepseek_ai_dsh_skill_manager_skillManager_setCatalogAtStart_result$schema
 					},
 					sourceLocation: {
 						"file": "packages/dsh-skill-manager/src/remote.ts",
@@ -3849,7 +3857,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 						codec: {
 							mode: "strict",
 							typeSymbol: "@deepseek-ai/dsh-skill-manager#skillManager/setDisabled:name",
-							schema: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema
+							create: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_0$schema
 						}
 					}, {
 						name: "disabled",
@@ -3858,13 +3866,13 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 						codec: {
 							mode: "strict",
 							typeSymbol: "@deepseek-ai/dsh-skill-manager#skillManager/setDisabled:disabled",
-							schema: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema
+							create: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_parameter_1$schema
 						}
 					}],
 					result: {
 						mode: "strict",
 						typeSymbol: "@deepseek-ai/dsh-skill-manager/types#SkillManagerList",
-						schema: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema
+						create: _deepseek_ai_dsh_skill_manager_skillManager_setDisabled_result$schema
 					},
 					sourceLocation: {
 						"file": "packages/dsh-skill-manager/src/remote.ts",
@@ -4115,51 +4123,86 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 		/**
 		* Render the hero checkbox, or null when no blank session exists.
 		* @param props - composed slot props.
-		* @returns the labeled checkbox while a blank session is current.
+		* @returns the preference control or retry action for this hero's blank Session.
 		*/
-		function SkillCatalogStartSeat({ useSessions, read, set, t }) {
-			const sessions = useSessions((snapshot) => snapshot);
-			const current = sessions.current;
-			const blank = current !== void 0 && sessions.byId[current]?.blank === true;
-			const [enabled, setEnabled] = (0, react.useState)(true);
-			const [busy, setBusy] = (0, react.useState)(false);
+		function SkillCatalogStartSeat({ sessionId, useSession, read, set, t }) {
+			const blank = useSession((session) => session?.blank === true);
+			return sessionId === void 0 || !blank ? null : (0, react_jsx_runtime.jsx)(CatalogChoice, {
+				sessionId,
+				read,
+				set,
+				t
+			}, sessionId);
+		}
+		/** One mounted session owns its pending reads and writes. */
+		function CatalogChoice({ sessionId, read, set, t }) {
+			const [state, setState] = (0, react.useState)({ status: "loading" });
+			const [request, setRequest] = (0, react.useState)(0);
+			const live = (0, react.useRef)(false);
 			(0, react.useEffect)(() => {
-				if (current === void 0 || !blank) return;
-				let live = true;
-				read(current).then((value) => {
-					if (live) setEnabled(value);
+				live.current = true;
+				return () => {
+					live.current = false;
+				};
+			}, []);
+			(0, react.useEffect)(() => {
+				let active = true;
+				read(sessionId).then((enabled) => {
+					if (active) setState({
+						status: "ready",
+						enabled
+					});
 				}, () => {
-					if (live) setEnabled(true);
+					if (active) setState({ status: "error" });
 				});
 				return () => {
-					live = false;
+					active = false;
 				};
 			}, [
-				blank,
-				current,
-				read
+				sessionId,
+				read,
+				request
 			]);
-			if (current === void 0 || !blank) return null;
+			if (state.status === "error") return (0, react_jsx_runtime.jsxs)("span", {
+				className: classes.failure,
+				children: [(0, react_jsx_runtime.jsx)("span", {
+					role: "alert",
+					children: t("seatError")
+				}), (0, react_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => {
+						setState({ status: "loading" });
+						setRequest((value) => value + 1);
+					},
+					children: t("retry")
+				})]
+			});
 			const toggle = () => {
-				const next = !enabled;
-				setEnabled(next);
-				setBusy(true);
-				set(current, next).then((outcome) => {
-					setBusy(false);
-					if (outcome === "started") setEnabled(true);
+				if (state.status !== "ready") return;
+				const enabled = !state.enabled;
+				setState({
+					status: "saving",
+					enabled
+				});
+				set(sessionId, enabled).then((outcome) => {
+					if (!live.current) return;
+					setState(outcome === "saved" ? {
+						status: "ready",
+						enabled
+					} : { status: "loading" });
 				}, () => {
-					setBusy(false);
-					setEnabled(!next);
+					if (live.current) setState({ status: "error" });
 				});
 			};
 			return (0, react_jsx_runtime.jsxs)("label", {
 				className: classes.seat,
 				title: t("seatHint"),
+				"aria-busy": state.status !== "ready",
 				children: [(0, react_jsx_runtime.jsx)("input", {
 					type: "checkbox",
 					className: classes.checkbox,
-					checked: enabled,
-					disabled: busy,
+					checked: "enabled" in state && state.enabled,
+					disabled: state.status !== "ready",
 					onChange: toggle
 				}), (0, react_jsx_runtime.jsx)("span", { children: t("seatLabel") })]
 			});
@@ -4347,7 +4390,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			disabledTag: "已禁用",
 			toggleAria: "切换启用状态",
 			seatLabel: "会话开始时注入技能目录",
-			seatHint: "关闭后，技能目录会在后续步骤注入"
+			seatHint: "关闭后，技能目录会在后续步骤注入",
+			seatError: "暂时无法读取或保存目录选项。"
 		};
 		/** English dictionary checked against the Chinese key set. */
 		const en = {
@@ -4363,7 +4407,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
 			disabledTag: "Disabled",
 			toggleAria: "Toggle",
 			seatLabel: "Inject the skill catalog at session start",
-			seatHint: "When off, the catalog is injected on a later step"
+			seatHint: "When off, the catalog is injected on a later step",
+			seatError: "The catalog preference could not be read or saved."
 		};
 		//#endregion
 		//#region lib/types/client/index.js

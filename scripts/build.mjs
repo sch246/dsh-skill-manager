@@ -10,6 +10,7 @@ if (!['build', 'typecheck'].includes(command)) throw new Error('Use build or typ
 const checkout = process.env.DSH_CHECKOUT
 if (!checkout || !isAbsolute(checkout) || !existsSync(join(checkout, 'packages'))) throw new Error('Set DSH_CHECKOUT to an absolute Harness checkout')
 const toolRoot = process.env.DSH_BUILD_TOOLS ?? join(root, 'node_modules')
+if (!isAbsolute(toolRoot)) throw new Error('DSH_BUILD_TOOLS must be absolute')
 function tool(name, version, entry) {
   const directory = join(toolRoot, name)
   const actual = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')).version
@@ -29,8 +30,12 @@ function link(path, target) {
   symlinkSync(target, path, process.platform === 'win32' ? 'junction' : 'dir')
 }
 const modules = join(root, 'node_modules')
-if (existsSync(modules) && lstatSync(modules).isSymbolicLink()) throw new Error('node_modules must be an owned directory, not a shared directory link')
-mkdirSync(modules, { recursive: true })
+const packageModules = join(pkg, 'node_modules')
+for (const directory of [modules, packageModules]) {
+  if (lstatSync(directory, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`${directory} must be an owned directory, not a shared directory link`)
+  mkdirSync(directory, { recursive: true })
+}
+// The compiler configs and Typert aggregate reference this selected source tree.
 link(join(root, 'harness'), checkout)
 const dependencies = {
   '@deepseek-ai/cordis': 'vendor/cordis',
@@ -40,6 +45,7 @@ const dependencies = {
   '@deepseek-ai/dsh-client-ui-slots': 'packages/client/ui-slots',
   '@deepseek-ai/dsh-client-ui-conversation': 'packages/client/ui-conversation',
   '@deepseek-ai/dsh-client-ui-renderer': 'packages/client/ui-renderer',
+  '@deepseek-ai/dsh-client-ui-session': 'packages/client/ui-session',
   '@deepseek-ai/dsh-client-ui-settings': 'packages/client/ui-settings',
   '@deepseek-ai/dsh-session': 'packages/core/session',
   '@deepseek-ai/dsh-session-projection': 'packages/session/session-projection',
@@ -50,24 +56,21 @@ const dependencies = {
   '@deepseek-ai/dsh-typert-protocol': 'packages/typert/protocol',
   '@types/node': 'node_modules/@types/node',
   '@types/react': 'packages/client/ui-renderer/node_modules/@types/react',
-  '@types/react-dom': 'packages/client/ui-renderer/node_modules/@types/react-dom',
   react: 'packages/client/ui-renderer/node_modules/react',
-  'react-dom': 'packages/client/ui-renderer/node_modules/react-dom',
   zod: 'packages/api/gateway/node_modules/zod',
-  tsx: 'node_modules/tsx',
 }
-for (const [name, target] of Object.entries(dependencies)) link(join(modules, name), join(checkout, target))
+// Link beside the package sources so pnpm's child peer links cannot select another Host.
+for (const [name, target] of Object.entries(dependencies)) link(join(packageModules, name), join(checkout, target))
 for (const name of ['tsdown', 'typescript']) if (join(toolRoot, name) !== join(modules, name)) link(join(modules, name), join(toolRoot, name))
 function run(args, cwd = pkg) {
   const result = spawnSync(process.execPath, args, { cwd, stdio: 'inherit', env: process.env })
   if (result.error) throw result.error
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
-run([tsc, '-p', 'tsconfig.json', ...(command === 'typecheck' ? ['--noEmit', '--incremental', 'false', '--composite', 'false'] : [])])
-if (command === 'build') {
-  run([tsdown, '--config', 'tsdown.host.config.ts'])
-  run(['--import', join(checkout, 'node_modules/tsx/dist/esm/index.mjs'), join(root, 'scripts/generate-typert.ts')], root)
-}
+// Client checking consumes this package's freshly emitted Host declarations and Remote.
+run([tsc, '-p', 'tsconfig.json'])
+if (command === 'build') run([tsdown, '--config', 'tsdown.host.config.ts'])
+run(['--import', join(checkout, 'node_modules/tsx/dist/esm/index.mjs'), join(root, 'scripts/generate-typert.ts')], root)
 run([tsc, '-p', 'tsconfig.client.json', ...(command === 'typecheck' ? ['--noEmit', '--incremental', 'false', '--composite', 'false'] : [])])
 if (command === 'build') run([tsdown, '--config', 'tsdown.client.config.ts'])
 if (command === 'build') for (const entry of ['lib/index.js', 'lib/client.js', 'lib/types/index.d.ts', 'lib/types/client/index.d.ts']) if (!existsSync(join(pkg, entry))) throw new Error(`Missing artifact ${entry}`)

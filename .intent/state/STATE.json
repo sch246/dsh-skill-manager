@@ -1,7 +1,7 @@
 {
   "$schema": "meta-intent/0.2/state",
   "id": "dsh-skill-manager",
-  "revision": "0.1.0-draft.3",
+  "revision": "0.1.0-draft.4",
   "status": "draft",
   "document": "STATE.md",
   "logs": [
@@ -11,7 +11,8 @@
     "../logs/2026-09-01-alpha.2-target-drift-and-recomposition.md",
     "../logs/2026-09-02-alpha2-client-declaration-build-order.md",
     "../logs/2026-09-06-installation-maintenance-map.md",
-    "../logs/2026-09-07-workspace-standardization.md"
+    "../logs/2026-09-07-workspace-standardization.md",
+    "../logs/2026-09-20-host-interface-recomposition.md"
   ],
   "protocol": {
     "id": "meta-intent",
@@ -34,7 +35,14 @@
       "kind": "git-repository",
       "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
       "revision": "0a53fb55bea101816fa226bb964ae2bed71c343b",
-      "scope": "current recomposition target; Skill-manager realization and user acceptance remain pending"
+      "scope": "historical alpha.2 recomposition target; later operations inspect and select their actual target"
+    },
+    {
+      "id": "baseline.deepseek-harness-0.1.6-alpha.2",
+      "kind": "git-repository",
+      "uri": "https://github.com/deepseek-ai/deepseek-harness.git",
+      "revision": "ddefc45fbc7f8e46dd73185e68295696d1297887",
+      "scope": "official dsh-v0.1.6-alpha.2 baseline; required additional integration interfaces are described in README and the September 20 recomposition log"
     },
     {
       "id": "source.installation-map-review",

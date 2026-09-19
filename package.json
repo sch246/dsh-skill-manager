@@ -7,13 +7,13 @@
   "scripts": {
     "build": "node scripts/build.mjs build",
     "typecheck": "node scripts/build.mjs typecheck",
+    "test": "node --test packages/dsh-skill-manager/tests/*.test.mjs",
     "setup": "node scripts/plugin.mjs setup",
     "inspect": "node scripts/plugin.mjs inspect",
     "remove": "node scripts/plugin.mjs remove"
   },
   "devDependencies": {
     "typescript": "5.9.3",
-    "tsdown": "0.22.14",
-    "tsx": "4.22.4"
+    "tsdown": "0.22.14"
   }
 }

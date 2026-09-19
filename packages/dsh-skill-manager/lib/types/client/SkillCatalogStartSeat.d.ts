@@ -21,7 +21,7 @@ export type SkillCatalogStartSeatProps = PropsRuntime<'conversation.hero.control
 /**
  * Render the hero checkbox, or null when no blank session exists.
  * @param props - composed slot props.
- * @returns the labeled checkbox while a blank session is current.
+ * @returns the preference control or retry action for this hero's blank Session.
  */
-export declare function SkillCatalogStartSeat({ useSessions, read, set, t }: SkillCatalogStartSeatProps): ReactNode;
+export declare function SkillCatalogStartSeat({ sessionId, useSession, read, set, t }: SkillCatalogStartSeatProps): ReactNode;
 //# sourceMappingURL=SkillCatalogStartSeat.d.ts.map

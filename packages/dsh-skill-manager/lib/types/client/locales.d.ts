@@ -14,6 +14,7 @@ export declare const zh: {
     toggleAria: string;
     seatLabel: string;
     seatHint: string;
+    seatError: string;
 };
 /** Skill manager locale key union. */
 export type SkillManagerLocaleKey = keyof typeof zh;
@@ -32,5 +33,6 @@ export declare const en: {
     toggleAria: string;
     seatLabel: string;
     seatHint: string;
+    seatError: string;
 };
 //# sourceMappingURL=locales.d.ts.map
