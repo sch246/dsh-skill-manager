@@ -2,7 +2,7 @@
   "name": "@deepseek-ai/dsh-skill-manager",
   "version": "0.1.0",
   "description": "External DSH skill enablement policy, Remote, settings surface, and first-step catalog control",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/types/index.d.ts",

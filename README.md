@@ -1,5 +1,7 @@
 # dsh-skill-manager
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Installation and maintenance start at [STATE](.intent/state/STATE.md), including target drift, ownership, removal and evidence limits.
 
 An external Host/Web plugin recomposed for DeepSeek Harness `0a53fb55bea101816fa226bb964ae2bed71c343b` (`0.1.2-alpha.2`). Its historical source was extracted from five local Skill-enablement commits rather than kept as permanent Harness commits.
